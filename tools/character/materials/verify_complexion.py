@@ -14,7 +14,7 @@ def check(surface, face_material, textures, authored, body_name):
     native=json.loads(face_material.read_text())["textures"]
     collar=json.loads(authored.read_text())[body_name]["slots"]
     result={}
-    for slot in (COLOR,"g_tNdFetchBaseColor02Map",PACK,"g_tNdFetchCWetnessMask04Map","g_tNdFetchMudMask04Map","g_tNdFetchDirtMask04Map","g_tNdFetchspecularMask04Map"):
+    for slot in (COLOR,"g_tNdFetchBaseColor02Map",PACK,"g_tNdFetchCWetnessMask04Map","g_tNdFetchMudMask04Map","g_tNdFetchDirtMask04Map","g_tNdFetchspecularMask04Map","g_tNdFetchSubsurfaceBlendMask01Map","g_tNdFetchVolumeTranslucency04Map"):
         data=[]
         for label,path in (("Native Head",textures/(native[slot]["hash"]+".png")),
                            ("Skin Transition",Path(collar[slot]["file"]))):

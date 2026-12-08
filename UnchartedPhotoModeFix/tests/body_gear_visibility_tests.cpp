@@ -123,7 +123,10 @@ int main(int argc, char **argv)
     put(level.data(),4,std::uint32_t{3});entries[2].index=4;
     require(!build_mask(g,0,reader,mask)&&mask.all()==0,"partial result survived corrupt mesh link");entries[2].index=0;
     names[1].fill('x');require(!build_mask(g,0,reader,mask)&&mask.all()==0,"unterminated name accepted");
+    Cache streaming_cache;
+    require(!streaming_cache.get(g,20,0,reader).all(),"incomplete name was accepted");
     names[1].fill(0);std::strcpy(names[1].data(),"chloe|geometry|pants|shape");
+    require(streaming_cache.get(g,20,0,reader).all()==5,"transient read poisoned the LOD cache");
     require(!build_mask(0x10000,0,reader,mask)&&mask.all()==0,"unreadable geometry accepted");
 
     // The package identifies additional geometry by its complete authored
@@ -224,6 +227,26 @@ int main(int argc, char **argv)
         require(apply(source.data(),frame.data(),player.data(),100,vt,selected),"fresh-generation hook selection");
         consume(source.data(),frame.data());
         require(field<std::uint32_t>(submeshes.data(),0x420)==((selected&waist_accessories::grappling_hook)?0x480ffu:0x680ffu),"individual hook visibility");
+    }
+    // Auxiliary depth/shadow copies may exclude other native parts. A
+    // narrower mask must still lose both the stock shirt and the pants.
+    std::strcpy(names[0].data(),"chloe|geometry|pants_lod0|shape");
+    std::strcpy(names[1].data(),"chloe|geometry_grp|chloe_g9|Body|skin");
+    std::strcpy(names[3].data(),"chloe|geometry|jacket_lod0|shape");
+    put(player.data(),0xbc,std::uint32_t{101});put(source.data(),0x250,std::uint32_t{101});
+    for(unsigned pass_mask=0;pass_mask<8;++pass_mask)
+    {
+        for(bool alternate : {false,true})
+        {
+            frame=native_frame;put(frame.data(),0x38,std::uint64_t{pass_mask});
+            require(apply(source.data(),frame.data(),player.data(),101,vt,0,alternate,nullptr,false),
+                    "paired auxiliary pass skipped");
+            consume(source.data(),frame.data());
+            const unsigned expected=pass_mask & (alternate?2u:5u);
+            for(unsigned i=0;i<3;++i)
+                require(bool(field<std::uint32_t>(submeshes.data(),0x400*i+0x20)&0x20000)==bool(expected&(1u<<i)),
+                        "stock garment leaked or a pass-hidden part was restored");
+        }
     }
     std::printf("PASS: %u body equipment mask, native-consumer, restoration, ownership and cache checks.\n",checks);
 }

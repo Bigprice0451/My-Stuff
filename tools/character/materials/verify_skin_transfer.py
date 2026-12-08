@@ -30,14 +30,14 @@ def part(pak, name):
     return {key:value[drawn] for key,value in channels.items()}
 
 
-def edge_samples(channels,path,keys):
+def edge_samples(channels,path,keys,bands=slice(1,3)):
     groups={}
     for i,p in enumerate(channels[0].round(5)):
         key=tuple(p)
         if key in keys:groups.setdefault(key,[]).append(i)
     ids=np.array([i for k in sorted(keys) for i in groups[k]])
     with Image.open(path) as im:
-        xy=sample(np.asarray(im.convert("RGB")),channels[1][ids].astype(float))[:,1:3]/127.5-1
+        xy=sample(np.asarray(im.convert("RGB")),channels[1][ids].astype(float))[:,bands]/127.5-1
     n=unit(channels[2][ids,:3].astype(float))
     t=unit(channels[3][ids,:3].astype(float))
     b=unit(np.cross(n,t))*(-np.sign(channels[3][ids,3,None]))
@@ -79,6 +79,16 @@ def check(native,textures,authored,bake):
             "normal_angle_p95_deg":round(float(np.percentile(angle,95)),2),
             "normal_angle_max_deg":round(float(np.max(angle)),2),"max_weather_uv_error":atlas,
             "elbow_vertex_samples":len(uv),"elbow_normal_p95_deg":round(float(np.percentile(diff,95)),2),"elbow_color_p95_255":round(float(np.percentile(err,95)),2)}
+    # The face permutation uses separate base, wrinkle and detail normals.
+    # A passing packed-normal check alone missed the visible collar in sunlight.
+    result["lighting_layers"]={}
+    for slot in ("g_tNdFetchNormal01Map","g_tNdFetchWrinkleBaseNormalMap","g_tNdFetchNormal02Map","g_tNdFetchDetailNormal04Map"):
+        source=textures/(h.find_material("head")["textures"][slot]["hash"]+".png")
+        donor,_=edge_samples(head,source,keys,slice(0,2))
+        receiver,_=edge_samples(body,Path(slots["Body"]["slots"][slot]["file"]),keys,slice(0,2))
+        error=[np.degrees(np.arccos(np.clip((a@b.T).min(),-1,1))) for a,b in zip(donor,receiver)]
+        result["lighting_layers"][slot]={"median_deg":round(float(np.median(error)),2),
+                                        "p95_deg":round(float(np.percentile(error,95)),2)}
     return result
 
 
@@ -89,6 +99,8 @@ if __name__=="__main__":
     report=check(args.native,args.textures,args.authored,args.arm_bake)
     args.report.write_text(json.dumps(report,indent=2)+"\n")
     print(report)
+    if any(value["p95_deg"]>6 for value in report["lighting_layers"].values()):
+        raise SystemExit("A face lighting layer breaks at the body join")
     if report["max_weather_uv_error"]>.001 or report["normal_angle_p95_deg"]>8 or report["elbow_normal_p95_deg"]>8 or report["elbow_color_p95_255"]>5:
         raise SystemExit("Inspect the neck or retail elbow transfer before installation")
 

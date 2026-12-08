@@ -21,7 +21,7 @@ class CollarProjection:
         self.uv = uv[tri].astype(float)
         self.tree = cKDTree(self.xyz.mean(axis=1))
 
-    def project(self, points):
+    def project(self, points, *, with_distance=False):
         # Evaluate the closest point on each candidate triangle, including
         # its edges. UVs are interpolated only inside one native UV island.
         _, candidates = self.tree.query(points,k=min(32,len(self.xyz)))
@@ -46,7 +46,10 @@ class CollarProjection:
         dist[:,:,0]=np.where(weights[:,:,0].min(axis=-1)>=0,dist[:,:,0],np.inf)
         row=np.arange(len(points))
         face,feature=np.unravel_index(dist.reshape(len(points),-1).argmin(axis=1),dist.shape[1:])
-        return np.einsum("ni,nid->nd",weights[row,face,feature],self.uv[candidates[row,face]])
+        uv=np.einsum("ni,nid->nd",weights[row,face,feature],self.uv[candidates[row,face]])
+        if with_distance:
+            return uv,np.sqrt(dist[row,face,feature])
+        return uv
 
 
 def joined_head(pak, streams, folder):

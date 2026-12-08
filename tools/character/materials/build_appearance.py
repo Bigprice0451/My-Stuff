@@ -49,6 +49,31 @@ def read_dds(path):
     return fmt,w,h,mips,pixels
 
 
+def texture_upload(fmt, width, height, levels, pixels):
+    """Lay out BC blocks as in the retail VRAM resource read by the GPU."""
+    block_size = 8 if fmt in (71, 80) else 16
+    result = bytearray()
+    source = memoryview(pixels)
+    cursor = 0
+    for level in range(levels):
+        row_bytes = ((max(1, width >> level) + 3) // 4) * block_size
+        rows = (max(1, height >> level) + 3) // 4
+        stride = align(row_bytes, 256)
+        result.extend(bytes(align(len(result), 512) - len(result)))
+        end = cursor + row_bytes * rows
+        if stride == row_bytes:
+            result.extend(source[cursor:end])
+        else:
+            padding = bytes(stride - row_bytes)
+            for start in range(cursor, end, row_bytes):
+                result.extend(source[start:start + row_bytes])
+                result.extend(padding)
+        cursor = end
+    if cursor != len(source):
+        raise ValueError("Unexpected DDS block count")
+    return result
+
+
 def material_resources(builder, files):
     p = builder.source
     items=resources(p)
@@ -123,9 +148,10 @@ def material_resources(builder, files):
         builder.write((rpage,20+i*16),0,"<4I",blank[1],0,loc[1],74565)
         raw_offset=align(len(builder.raw),65536)
         builder.raw.extend(bytes(raw_offset-len(builder.raw)))
-        builder.raw.extend(pixels)
-        allocation=align(len(pixels),65536)
-        builder.raw.extend(bytes(allocation-len(pixels)))
+        upload=texture_upload(fmt,w,h,mips,pixels)
+        builder.raw.extend(upload)
+        allocation=align(len(upload),65536)
+        builder.raw.extend(bytes(allocation-len(upload)))
         builder.write(loc,40,"<I",raw_offset)
         builder.write(loc,48,"<I",allocation)
         builder.write(loc,56,"<Q",uid)
@@ -149,9 +175,12 @@ def material_resources(builder, files):
 FACE_SURFACES={"Native Head","Skin Transition","G9 Head"}
 
 
+NAILS={"Fingernails","Toenails"}
+
+
 def skin_bindings(name,profile):
-    if name in FACE_SURFACES:
-        return profile["slots"]
+    if name not in NAILS:
+        return {k:v for k,v in profile["slots"].items() if k!="g_tNdFetchNailIBLThicknessMap"}
     # Use the native exposed-skin shader below the collar. Its normal is
     # packed with AO; its sweat and injury layers have different slot names.
     slots=profile["slots"]
@@ -162,36 +191,6 @@ def skin_bindings(name,profile):
                "g_tNdFetchDetailNormal04Map","g_tNdFetchVolumeTranslucency04Map",
                "g_tNdFetchSubsurfaceBlendMask01Map"}
     return {rename.get(k,k):v for k,v in slots.items() if k not in face_only}
-
-
-# Both sides of the neck must interpret the same mask value and game contact
-# level identically. Keep each shader's own binding layout.
-FACE_LIGHTING=("g_skinPrimaryRoughness04","g_skinPrimarySpecular04",
-               "g_skinSecondaryRoughness04","g_skinSecondarySpecular04",
-               "g_volumeTranslucency04","g_microDetailStrength04",
-               "g_porosity03","g_skinSweatScale04","g_dirtMaskLevel04","g_dirtScale04",
-               "g_mudMaskLevel04","g_mudScale04")
-
-
-def exposed_skin_parameters(builder, arms, face):
-    pak=builder.source
-    table=pak.pointer(arms+32)
-    count=pak.unpack("<I",arms+60)[0]
-    copy=builder.clone(table,count*24)
-    reference=pak.material(face)["parameters"]
-    changed=set()
-    for i in range(count):
-        row=table+i*24
-        key=pak.string(pak.pointer(row))
-        if key in FACE_LIGHTING:
-            width=pak.unpack("<I",row+16)[0]
-            if width!=len(reference[key]) or width not in (1,2):
-                raise ValueError("Unexpected skin parameter width for "+key)
-            builder.link(copy,i*24+8,builder.append(struct.pack(f"<{width}f",*reference[key])))
-            changed.add(key)
-    if changed!=set(FACE_LIGHTING):
-        raise ValueError("The exposed-skin shader is missing a face lighting control")
-    return copy
 
 
 def shaders(b, profiles, textures):
@@ -210,20 +209,17 @@ def shaders(b, profiles, textures):
     arms=p.pointer(p.pointer(g+40)+9*176+80)
     if p.material(arms)["name"].split(":")[0].split("/")[-1]!="chloe-arms":
         raise ValueError("Expected the retail exposed arm skin")
-    skin_parameters=exposed_skin_parameters(b,arms,face)
     geometry=b.location(g)
     target_page=b.links[geometry[0],geometry[1]+64]
     target_offset=struct.unpack_from("<Q",b.pages[geometry[0]],geometry[1]+64)[0]
     for i,(name,profile) in enumerate(profiles.items(),count):
-        parent=face if name in FACE_SURFACES else arms
+        parent=arms if name in NAILS else face
         slots=skin_bindings(name,profile)
         new_tex=p.pointer(parent+40)
         n=p.unpack("<I",parent+64)[0]
         shader=plus(new,i*208)
         b.pages[shader[0]][shader[1]:shader[1]+208]=p.data[parent:parent+208]
         b.copy_links(parent,208,shader)
-        if parent==arms and name not in ("Fingernails","Toenails"):
-            b.link(shader,32,skin_parameters)
         slot_table=b.clone(new_tex,n*40)
         b.link(shader,40,slot_table)
         assigned=set()

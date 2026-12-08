@@ -162,9 +162,15 @@ struct Cache
         for (const auto &entry : entries)
             if (entry.geometry == geometry && entry.generation == generation && entry.lod == lod)
                 return entry.mask;
+        Masks loaded{};
+        if (!build_mask(geometry, lod, reader, loaded))
+        {
+            // Streaming can finish later in the same owner generation.
+            static constexpr Masks unavailable{};
+            return unavailable;
+        }
         auto &entry = entries[next++ % entries.size()];
-        entry = {geometry, generation, lod, {}};
-        build_mask(geometry, lod, reader, entry.mask);
+        entry = {geometry, generation, lod, loaded};
         return entry.mask;
     }
 };

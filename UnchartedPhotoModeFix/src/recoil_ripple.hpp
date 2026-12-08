@@ -55,6 +55,7 @@ struct RipplePose {
     double lift{};
     // Components along the hip line (x) and anatomically rearward (z).
     Vec3 upper{},lower{};
+    double inward{};
 };
 
 class RecoilRipples {
@@ -97,26 +98,32 @@ public:
         for (const auto &p:pulses_) {
             if (p.strength==0) continue;
             const auto s=sample_ripple(now-p.start);
-            sum.lift+=p.strength*s.lift;
-            sum.upper=sum.upper+p.heading*(p.strength*(s.upper+.16*s.lift));
-            sum.lower=sum.lower+p.heading*(p.strength*(s.lower+.16*s.lift));
+            sum.lift+=p.strength*.16*s.lift;
+            // Clip 17 drives opposed medial compression then rebound. Clip 26
+            // can now travel across the surface without a large vertical kick
+            // hiding it. Cap the pair response independently for repeated shots.
+            sum.inward+=p.strength*.54*s.lift;
+            sum.upper=sum.upper+p.heading*(p.strength*(1.65*s.upper));
+            sum.lower=sum.lower+p.heading*(p.strength*(1.65*s.lower));
         }
         const double scale=std::clamp(intensity,0,200)*.01;
-        return {std::clamp(scale*sum.lift,-.11,.11),(sum.upper*scale).limited(.055),
-                (sum.lower*scale).limited(.055)};
+        return {std::clamp(scale*sum.lift,-.020,.020),(sum.upper*scale).limited(.080),
+                (sum.lower*scale).limited(.080),std::clamp(scale*sum.inward,-.048,.060)};
     }
 };
 
 // The retail skeleton has one rear helper per side. Translate and pitch each
 // around the weighted skin center to reproduce distinct upper/lower motion.
 // Applying a unit rotation preserves native scale and skinning orientation.
-inline bool apply_ripple_frame(float (&joint)[16],Vec3 side,Vec3 chest_from_hips,RipplePose p)
+inline bool apply_ripple_frame(float (&joint)[16],Vec3 side,Vec3 chest_from_hips,RipplePose p,double medial_sign=0)
 {
-    if (p.lift==0 && p.upper.dot(p.upper)==0 && p.lower.dot(p.lower)==0) return false;
+    if (p.inward==0 && p.lift==0 && p.upper.dot(p.upper)==0 && p.lower.dot(p.lower)==0) return false;
     const auto hips=HipFrame::from(side,chest_from_hips);
     if (!hips.valid()) return false;
     const auto to_model=[&hips](Vec3 v) {return hips.side*v.x+hips.back*v.z;};
-    const Vec3 upper=to_model(p.upper),lower=to_model(p.lower);
+    const Vec3 inward=hips.side*medial_sign;
+    const Vec3 upper=to_model(p.upper)+inward*(.18*p.upper.length());
+    const Vec3 lower=to_model(p.lower)+inward*(.18*p.lower.length());
     const Vec3 spread=upper-lower;
     const double distance=spread.length();
     const Vec3 axis=distance>1e-9 ? cross(hips.up,spread)*(1/distance) : hips.side;
@@ -124,7 +131,8 @@ inline bool apply_ripple_frame(float (&joint)[16],Vec3 side,Vec3 chest_from_hips
     const double s=std::sin(angle),c=std::cos(angle);
     auto rotate=[&](Vec3 v) { return v*c+cross(axis,v)*s+axis*(axis.dot(v)*(1-c)); };
     const Vec3 pivot=hips.up*(-.03)+hips.back*.084;
-    const Vec3 translation=hips.up*p.lift+(upper+lower)*.5+pivot-rotate(pivot);
+    const double squeeze=std::clamp(p.inward,-side.length()*.18,side.length()*.26);
+    const Vec3 translation=hips.up*p.lift+inward*squeeze+(upper+lower)*.5+pivot-rotate(pivot);
     for (unsigned i=0;i<3;++i) {
         const Vec3 col=rotate({joint[i],joint[4+i],joint[8+i]});
         joint[i]=static_cast<float>(col.x);

@@ -17,6 +17,11 @@ public:
     void request_opacity(unsigned percent){opacity_percent_.store(std::min(percent,100u),std::memory_order_relaxed);}
     unsigned opacity_percent() const{return opacity_percent_.load(std::memory_order_relaxed);}
     bool requested() const{return enabled_.load();}
+    void observe_motion(bool enabled){motion_interest_.store(enabled,std::memory_order_relaxed);}
+    bool motion_aiming() const {
+        const auto sample=last_motion_aim_.load(std::memory_order_acquire);
+        return sample!=0 && GetTickCount64()-sample<180;
+    }
     bool ready() const{return ready_.load();}
     const char *error() const{return error_;}
     std::uint64_t updates() const{return updates_.load();}
@@ -96,6 +101,8 @@ private:
     std::atomic<void *> known_movie_{nullptr};
     ULONGLONG last_aim_sample_=0;
     bool sampled_aim_=false;
+    std::atomic<bool> motion_interest_{false};
+    std::atomic<ULONGLONG> last_motion_aim_{0};
     template<class T>static T read(const void *p,std::size_t offset)
     {T value{};std::memcpy(&value,static_cast<const std::byte *>(p)+offset,sizeof value);return value;}
     template<std::size_t N>static bool matches(void *p,const std::array<unsigned char,N> &expected)
@@ -147,15 +154,19 @@ private:
             self.restore_failures_.fetch_add(1,std::memory_order_relaxed);
         if(!self.frame_opacity_.movie())self.live_movie_.store(nullptr,std::memory_order_release);
         const auto result=self.original_tick_(movie);
+        // The game's existing UI-thread aiming predicate also distinguishes
+        // firearm recoil from a running hand swing with the HUD fade disabled.
+        if ((self.motion_interest_.load(std::memory_order_relaxed) || self.requested()) &&
+            (!self.last_aim_sample_ || now-self.last_aim_sample_>=25)) {
+            self.sampled_aim_=self.is_aiming_(0);
+            self.last_aim_sample_=now;
+            self.last_motion_aim_.store(self.sampled_aim_ ? now : 0,std::memory_order_release);
+        }
         if(!self.requested()||self.opacity_percent()==100||
            self.known_movie_.load(std::memory_order_acquire)!=movie||
            self.snapshot_lock_.test_and_set(std::memory_order_acquire))return result;
         current=self.snapshot_;self.snapshot_lock_.clear(std::memory_order_release);
         if(current.movie!=movie)return result;
-        // Bound the native predicate to 20 Hz even when Tick catches up several
-        // times per frame. The HUD responds within 50 ms; no render-thread calls.
-        if(!self.last_aim_sample_||now-self.last_aim_sample_>=50)
-        {self.sampled_aim_=self.is_aiming_(0);self.last_aim_sample_=now;}
         if(!self.snapshot_lock_.test_and_set(std::memory_order_acquire))
         {self.snapshot_.aiming=self.sampled_aim_;self.snapshot_.time=now;
             self.snapshot_lock_.clear(std::memory_order_release);}

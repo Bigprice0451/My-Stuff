@@ -23,7 +23,7 @@ int main()
         {
             const auto d=result[i]-base[i];
             const chloe::Vec3 expected{-offset[i].z,offset[i].y,offset[i].x};
-            if ((d-expected).length()>1e-8 || (result[i]-repeat[i]).length()>1e-10) return 2;
+            if ((i<2 && (d-expected).length()>1e-8) || (result[i]-repeat[i]).length()>1e-10) return 2;
             moved |= d.length()>.005;
         }
         for (int percent : {-10,0,1,50,100,150,200,250})
@@ -134,6 +134,54 @@ int main()
         if (early<.01 || late<.01 || lower_peak<upper_peak+3) return 18;
     }
     std::puts("Left, forward and right recoil with upright and rolled hips passed.");
+    // Locomotion at the maximum slider setting. Alternate thigh lifts
+    // and run the pelvis forward while the firearm aiming signal is absent.
+    for(unsigned fps : {30,60,120}) {
+        chloe::CharacterMotion running;
+        auto walk_root=root;
+        chloe::Vec3 previous{};
+        double travel=0,step=0;
+        for(unsigned f=1;f<=3*fps;++f) {
+            const double t=double(f)/fps, stride=std::sin(2*3.14159265*2.8*t);
+            walk_root[12]=float(t*3.2);
+            auto fresh=base;
+            fresh[2].y+=.044*stride;
+            fresh[3].y-=.044*stride;
+            for(auto &p:fresh) p.y+=.018*std::cos(t*35.18);
+            auto solved=fresh;
+            if(!running.apply(1,1,f,t,walk_root,solved,200,nullptr)) return 19;
+            const auto off=solved[2]-fresh[2];
+            travel=std::max(travel,off.length());
+            step=std::max(step,(off-previous).length());
+            previous=off;
+            const auto pulse=running.ripple_pose(200);
+            if(pulse.inward || pulse.lift || pulse.upper.length() || pulse.lower.length()) return 20;
+        }
+        if(travel>.01601 || step*fps>.235) return 21;
+        std::printf("Running at %u fps / 200%%: %.2f mm max offset, %.2f mm max frame step, no shot pulse.\n",
+                    fps,travel*1000,step*1000);
+    }
+    // Measure the actual gap of opposite weighted skin points. Both sides
+    // must converge on the first kick and separate on the settling stroke.
+    {
+        chloe::RecoilRipples shot;
+        shot.sample({0,0,.35},{0,.01,.322},1./60.,1.,chloe::HipFrame::from({.16,0,0},{0,.4,0}));
+        double convergence=0,rebound=0,vertical=0;
+        for(unsigned tick=1;tick<43;++tick) {
+            const auto pose=shot.pose(1+.01*tick,100);
+            std::array<double,2> dx{};
+            for(unsigned side=0;side<2;++side) {
+                float j[16]={1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1};
+                chloe::apply_ripple_frame(j,{.16,0,0},{0,.4,0},pose,side==0 ? -1.:1.);
+                dx[side]=.15*(j[1]*(-.03)+j[2]*(-.084)+j[3]);
+            }
+            convergence=std::max(convergence,dx[1]-dx[0]);
+            rebound=std::max(rebound,dx[0]-dx[1]);
+            vertical=std::max(vertical,std::abs(.15*pose.lift));
+        }
+        if(convergence<.006 || rebound<.001 || vertical>convergence*.5) return 22;
+        std::printf("Shot: %.2f mm inward gap change and %.2f mm rebound.\n",1000*convergence,1000*rebound);
+    }
     root[0]=std::numeric_limits<float>::quiet_NaN();
     if (motion.apply(1,9,92,92./60,root,result)) return 5;
     std::puts("Four regions, rotated and translated root, duplicate evaluations, owner generation and invalid transform passed.");

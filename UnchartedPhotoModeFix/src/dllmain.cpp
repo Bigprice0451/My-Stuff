@@ -231,6 +231,7 @@ std::atomic<bool> g_rewind_ready=false;
 SRWLOCK g_camera_state_lock = SRWLOCK_INIT;
 PhotoModeUpdate g_original_photo_mode_update = nullptr;
 ManualCameraUpdate g_original_manual_camera_update = nullptr;
+std::atomic<bool> g_manual_camera_ready{false};
 GetCameraManager g_get_camera_manager = nullptr;
 SetManualCamera g_enable_manual_camera = nullptr;
 SetManualCamera g_disable_manual_camera = nullptr;
@@ -771,7 +772,7 @@ void *manual_camera_update_hook(void *camera_control, void *output, const void *
 
 void update_manual_camera_ownership()
 {
-    if (!g_configuration.enable_free_camera)
+    if (!g_manual_camera_ready.load(std::memory_order_acquire))
         return;
     const bool photo_mode_active =
         *reinterpret_cast<volatile std::uint8_t *>(g_game_base + photo_mode_active_rva) != 0;
@@ -2586,7 +2587,7 @@ void draw_photo_studio(reshade::api::effect_runtime *runtime)
         {
             bool alternate=g_chloe_model_detail.alternate();
             static bool appearance_save_failed=false;
-            ImGui::BeginDisabled(!g_chloe_model_detail.has_paired_geometry());
+            ImGui::BeginDisabled(!g_chloe_model_detail.ready());
             if (ImGui::Checkbox("Nude Chloe",&alternate))
             {
                 g_chloe_model_detail.select_alternate(alternate);
@@ -2606,8 +2607,10 @@ void draw_photo_studio(reshade::api::effect_runtime *runtime)
                 ImGui::Unindent();
             }
             ImGui::EndDisabled();
-            if (!g_chloe_model_detail.has_paired_geometry())
-                ImGui::TextWrapped("Waiting for Chloe's alternate character assets.");
+            if (!g_chloe_model_detail.ready())
+                ImGui::TextWrapped("%s",g_chloe_model_detail.error());
+            else if (!g_chloe_model_detail.has_paired_geometry())
+                ImGui::TextWrapped("Your appearance selection will apply when Chloe's model loads.");
             if (appearance_save_failed) ImGui::TextWrapped("Appearance changed for this session. Saving the setting failed.");
             bool enabled=g_body_pose.motion_enabled();
             static bool save_failed=false;
@@ -2712,7 +2715,8 @@ void on_reshade_present(reshade::api::effect_runtime *runtime)
     shadow_telemetry::ChloeShadowTelemetry.cascade_bindings.store(shadow_cascade_blend::bindings.load(),std::memory_order_relaxed);
     shadow_telemetry::ChloeShadowTelemetry.cascade_failures.store(shadow_cascade_blend::failures.load(),std::memory_order_relaxed);
 
-    g_body_pose.next_motion_frame();
+    g_aiming_hud.observe_motion(g_body_pose.motion_enabled());
+    g_body_pose.next_motion_frame(g_aiming_hud.motion_aiming());
     g_sections.next_frame();
     save_section_order_if_changed();
     LONG state = InterlockedCompareExchange(&g_initialization_state, 0, 0);
@@ -2760,6 +2764,16 @@ void on_reshade_present(reshade::api::effect_runtime *runtime)
                 "Uncharted Photo Studio: U4 compatibility mode ready (image quality and ultrawide only).");
             performance_capture::arm();
             InterlockedExchange(&g_initialization_state,1);return;
+        }
+        // Appearance owns its own renderer adapter and remains available if
+        // optional camera settings or camera instrumentation cannot initialize.
+        if (image_available)
+        {
+            if (!g_chloe_model_detail.install(g_game_base, quality_image.size))
+                reshade::log::message(reshade::log::level::error, g_chloe_model_detail.error());
+            else
+                reshade::log::message(reshade::log::level::info,
+                    "Uncharted Photo Studio: Chloe-only high-detail frame adapter ready; original assets and rig retained.");
         }
         if (!resolve_patch_targets())
         {
@@ -2812,14 +2826,13 @@ void on_reshade_present(reshade::api::effect_runtime *runtime)
 
             }
         }
-        if (g_configuration.enable_free_camera && (!image_available || !install_camera_hooks(quality_image.size,true)))
-        {
+        const bool manual_camera_ready = g_configuration.enable_free_camera && image_available &&
+            install_camera_hooks(quality_image.size,true);
+        g_manual_camera_ready.store(manual_camera_ready,std::memory_order_release);
+        if (g_configuration.enable_free_camera && !manual_camera_ready)
             reshade::log::message(reshade::log::level::error,
-                "Uncharted Free Camera: camera signatures did not validate; no camera hook was installed.");
-            InterlockedExchange(&g_initialization_state, -1);
-            return;
-        }
-        if (g_configuration.enable_free_camera && !raw_mouse::attach(static_cast<HWND>(runtime->get_hwnd())))
+                "Uncharted Free Camera: camera initialization failed. Independent Photo Studio controls continue.");
+        if (manual_camera_ready && !raw_mouse::attach(static_cast<HWND>(runtime->get_hwnd())))
             reshade::log::message(reshade::log::level::error,
                 "Uncharted Free Camera: raw mouse listener failed; mouse look is unavailable.");
         if (image_available)
@@ -2829,11 +2842,6 @@ void on_reshade_present(reshade::api::effect_runtime *runtime)
             else
                 reshade::log::message(reshade::log::level::info,
                     "Uncharted Photo Studio: aiming weapon HUD opacity adapter ready; crosshair unchanged.");
-            if (!g_chloe_model_detail.install(g_game_base, quality_image.size))
-                reshade::log::message(reshade::log::level::error, g_chloe_model_detail.error());
-            else
-                reshade::log::message(reshade::log::level::info,
-                    "Uncharted Photo Studio: Chloe-only high-detail frame adapter ready; original assets and rig retained.");
             g_action_camera.request(g_configuration.lockpick_rear_camera, g_configuration.lockpick_opposite_side);
             g_action_camera.request_outfit_gate(g_configuration.original_camera_other_outfits);
             g_action_camera.request_ledge(g_configuration.ledge_rear_camera, g_configuration.ledge_opposite_side, g_configuration.ledge_vertical_percent);
@@ -2940,7 +2948,7 @@ void on_reshade_present(reshade::api::effect_runtime *runtime)
                     "Uncharted image quality: DLAA controls ready; preset K requested on native DLSS/DLAA creation.");
         }
         apply_patch_values();
-        reshade::log::message(reshade::log::level::info,
+        if (manual_camera_ready) reshade::log::message(reshade::log::level::info,
             "Uncharted Free Camera: cutscene photo mode enabled. Controls: WASD, Q/E, right-mouse look, Shift boost.");
         performance_capture::arm();
         InterlockedExchange(&g_initialization_state, 1);
@@ -2982,7 +2990,7 @@ void on_reshade_present(reshade::api::effect_runtime *runtime)
         g_photo_folder.set_window(static_cast<HWND>(runtime->get_hwnd()));
         report_image_quality_creation();
         // ReShade can recreate its runtime after a display-mode change.
-        if (g_configuration.enable_free_camera)
+        if (g_manual_camera_ready.load(std::memory_order_acquire))
             raw_mouse::attach(static_cast<HWND>(runtime->get_hwnd()));
         if (g_configuration.reapply_every_frame)
             apply_patch_values();

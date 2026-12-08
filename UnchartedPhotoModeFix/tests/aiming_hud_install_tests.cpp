@@ -68,6 +68,15 @@ struct RuntimeTestAccess
         Runtime::property(context.data(),nullptr,"weaponHud.colorUpdateDelta",nullptr);
         runtime.update_movie(movie,301300);
         require(fixture_alpha==0,"new movie initialization did not recover fade");
+        runtime.request(false);runtime.request_opacity(100);runtime.observe_motion(true);
+        const auto clock=GetTickCount64();runtime.last_aim_sample_=0;
+        fixture_aim=true;runtime.update_movie(movie,clock);
+        require(runtime.motion_aiming() && fixture_alpha==1,"physics lost aim with HUD fading off");
+        runtime.last_aim_sample_=0;fixture_aim=false;runtime.update_movie(movie,clock);
+        require(!runtime.motion_aiming(),"running could reuse the previous aiming sample");
+        runtime.last_motion_aim_.store(clock-181);
+        require(!runtime.motion_aiming(),"stale UI sample could enable recoil");
+
     }
 };
 }

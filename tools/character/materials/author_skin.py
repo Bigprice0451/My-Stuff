@@ -46,7 +46,17 @@ class RetailSkin:
         cheek=(np.abs(xyz[:,0])>.035)&(np.abs(xyz[:,0])<.074)&(xyz[:,1]>1.558)&(xyz[:,1]<1.61)&(xyz[:,2]>.074)
         path=textures/(face.material(face.pointer(mesh+80))["textures"][COLOR]["hash"]+".png")
         with Image.open(path) as im:
-            self.tone=np.median(sample(np.asarray(im.convert("RGB")),uv[cheek]),axis=0).astype("f4")
+            retail=np.asarray(im.convert("RGB"))
+            self.tone=np.median(sample(retail,uv[cheek]),axis=0).astype("f4")
+            # Compare unshadowed skin pigment in the source maps. The screenshot
+            # includes lighting, exposure and wetness that must not be baked in.
+            neck=(xyz[:,1]>1.45)&(xyz[:,1]<1.51)&(xyz[:,2]>0)&(np.abs(xyz[:,0])<.075)
+            if neck.sum()<30:
+                raise ValueError("Insufficient retail neck coverage for pigment matching")
+            reference=sample(retail,uv[neck]).astype("f4").reshape(-1,1,3)/255
+            neck_lab=np.median(cv2.cvtColor(reference,cv2.COLOR_RGB2LAB),axis=(0,1))
+            cheek_lab=cv2.cvtColor(self.tone.reshape(1,1,3)/255,cv2.COLOR_RGB2LAB)[0,0]
+            self.chroma_shift=np.clip(neck_lab[1:]-cheek_lab[1:],[-2,-1],[2,1])
         donor=RetailArms(Pak(originals/"chloe.pak"))
         box=donor.skin_patch(textures)
         def crop(slot):
@@ -62,37 +72,37 @@ class RetailSkin:
             values=crop(slot)[:,:,0:1]
             self.surface[slot]=(values[:,:,0]-cv2.GaussianBlur(values[:,:,0],(0,0),5))[:,:,None]
 
-    def tile(self, patch, shape, normal=False):
-        # Reflect adjacent tiles and their tangent slopes together. All fields
-        # use the same physical frequency at every output resolution.
-        h,w=shape
-        def coords(length,span):
-            u=(np.arange(length)+.5)*2048/length
-            q=u.astype(int)%(2*span)
-            return np.minimum(q,2*span-1-q),np.where(q<span,1,-1)
-        x,sx=coords(w,patch.shape[1]);y,sy=coords(h,patch.shape[0])
-        pixels=patch[y[:,None],x]
-        if normal:
-            pixels[:,:,0]*=sx[None,:]
-            pixels[:,:,1]*=sy[:,None]
-        return pixels
-
-    def weather_detail(self, key, world, size):
-        # Give nearby texels a shared phase in the actor's rest pose. Mirrored
-        # UV islands would otherwise repeat identical droplet clusters across
-        # the chest. The native mask keeps control of overall sweat coverage.
+    def surface_sample(self, patch, world, normals, size, slopes=False):
+        # Project the same swatch across the resting surface in metres.
+        # Blend by surface orientation so it turns across the shoulder and
+        # flank. Slopes travel as vectors in the same three projection planes.
         xyz=cv2.resize(world,size)
-        x,y,z=xyz.transpose(2,0,1)
-        u=(x+.56*z)*3900+22*np.sin(28*y+12*z)
-        v=(y-.43*z)*3900+19*np.sin(31*x-18*z)
-        patch=self.surface[key][:,:,0]
-        return .30*cv2.remap(patch,u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)
+        weights=cv2.resize(np.abs(normals)**3,size)
+        weights/=np.maximum(weights.sum(2,keepdims=True),1e-6)
+        patch=cv2.GaussianBlur(patch,(0,0),1.1)
+        channels=3 if slopes else (1 if patch.ndim==2 else patch.shape[2])
+        result=np.zeros((*xyz.shape[:2],channels),"f4")
+        for axis,(a,b) in enumerate(((2,1),(0,2),(0,1))):
+            u=xyz[:,:,a]*1200+axis*41
+            v=xyz[:,:,b]*1200+axis*67
+            sampled=cv2.remap(patch,u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)
+            w=weights[:,:,axis]
+            if slopes:
+                for channel,idx,coord,span in ((0,a,u,patch.shape[1]),(1,b,v,patch.shape[0])):
+                    sign=np.where((np.floor(coord/(span-1)).astype("i4")%2)==0,1.,-1.)
+                    result[:,:,idx]+=sampled[:,:,channel]*sign*w
+            else:
+                if sampled.ndim==2:sampled=sampled[:,:,None]
+                result+=sampled*w[:,:,None]
+        return result
 
 
 class CollarResponse:
     """Sample the real lower neck edge and fade its response onto adjacent skin."""
+    layer_normals=("g_tNdFetchNormal01Map","g_tNdFetchNormal02Map","g_tNdFetchDetailNormal04Map")
     slots=((COLOR,3),("g_tNdFetchBaseColor02Map",3),(PACK,1),("g_tNdFetchCWetnessMask04Map",1),
-           ("g_tNdFetchMudMask04Map",1),("g_tNdFetchDirtMask04Map",1),("g_tNdFetchspecularMask04Map",1))
+           ("g_tNdFetchMudMask04Map",1),("g_tNdFetchDirtMask04Map",1),("g_tNdFetchspecularMask04Map",1),
+           ("g_tNdFetchVolumeTranslucency04Map",1),("g_tNdFetchSubsurfaceBlendMask01Map",1))
 
     def __init__(self, join, face, textures):
         points=join["positions"][join["indices"]].round(5)
@@ -131,7 +141,7 @@ class CollarResponse:
         self.u=unit(t[:,:3].astype(float))
         self.v=unit(np.cross(n,self.u))*(-np.sign(t[:,3,None]))
         self.detail={}
-        for slot,_ in self.slots:
+        for slot in [k for k,_ in self.slots]+list(self.layer_normals):
             with Image.open(textures/(face["textures"][slot]["hash"]+".png")) as im:
                 self.detail[slot]=np.array(im.convert("RGB"))
 
@@ -141,30 +151,43 @@ class CollarResponse:
         # remains the transition into the fitted skin.
         take=fade>.44
         delta=np.zeros((*fade.shape,3),dtype="f4")
+        self.layer_delta={}
         if not take.any():
             return delta
         points,inv=np.unique(world[take],axis=0,return_inverse=True)
-        tc=np.concatenate([self.projection.project(points[i:i+256]) for i in range(0,len(points),256)])
+        projected=[self.projection.project(points[i:i+256],with_distance=True) for i in range(0,len(points),256)]
+        tc=np.concatenate([uv for uv,_ in projected])
+        gap=np.concatenate([dist for _,dist in projected])[inv]
         influence=smooth(.44,.96,fade[take])[:,None]
         # Extending a detailed face texel past its last native triangle
         # stretches one fleck into a stripe. Keep high-frequency masks close
         # to the exact weld; the filtered retail values carry the wide blend.
-        mask_influence=smooth(.91,.995,fade[take])[:,None]
+        # Where the original neck actually covers this point, keep its fine
+        # sweat, specular and pigment through the transition. Outside that
+        # surface attenuate extrapolation to avoid painting a stretched stripe.
+        supported=(1-smooth(.002,.010,gap))[:,None]
+        narrow=smooth(.91,.995,fade[take])[:,None]
+        mask_influence=narrow+(influence-narrow)*supported
         for slot,channels in self.slots:
             values=sample(self.detail[slot],tc)
             old=targets[slot][take]
-            alpha=influence if channels==3 else mask_influence
+            alpha=mask_influence if channels==3 or slot!=PACK else narrow
             targets[slot][take]=old+alpha*(values[inv,:channels]-old)
         dist,idx=self.frame_tree.query(points,k=4)
         w=1/np.maximum(.0001,dist)**2
         w/=w.sum(1,keepdims=True)
         t=unit(np.einsum("ij,ijk->ik",w,self.u[idx]))
         b=unit(np.einsum("ij,ijk->ik",w,self.v[idx]))
+        for slot in self.layer_normals:
+            xy=sample(self.detail[slot],tc)[:,:2]/127.5-1
+            field=np.zeros_like(delta)
+            field[take]=(t*xy[:,0:1]+b*xy[:,1:2])[inv]*influence
+            self.layer_delta[slot]=field
         xy=sample(self.detail[PACK],tc)[:,1:3]/127.5-1
         delta[take]=(t*xy[:,0:1]+b*xy[:,1:2])[inv]*influence
         return delta
 
-    def constrain_normals(self, packed, geometry, tangent, bitangent):
+    def constrain_normals(self, packed, geometry, tangent, bitangent, slot=PACK):
         # Bilinear samples at the shared UV endpoints must give the same light
         # direction after compression, even if each tile has a different UV fan.
         pos=geometry["position"].view("<f4").reshape(-1,3)
@@ -172,7 +195,8 @@ class CollarResponse:
         distances,idx=self.frame_tree.query(pos)
         ids=np.flatnonzero(distances<.00002)
         src=idx[ids]
-        xy=sample(self.detail[PACK],self.edge_uv[src])[:,1:3]/127.5-1
+        bands=slice(1,3) if slot==PACK else slice(0,2)
+        xy=sample(self.detail[slot],self.edge_uv[src])[:,bands]/127.5-1
         z=np.sqrt(np.maximum(0,1-(xy**2).sum(1,keepdims=True)))
         shade=unit(self.base_normal[src]*z+self.u[src]*xy[:,:1]+self.v[src]*xy[:,1:])
         local=np.column_stack(((shade*tangent[ids]).sum(1),(shade*bitangent[ids]).sum(1)))
@@ -253,10 +277,15 @@ def main():
     select=(base[:,:,0]>140)&(base[:,:,1]>85)&(base[:,:,1]<185)&(base[:,:,2]>50)&(base[:,:,2]<155)
     source_tone=np.median(base[select],axis=0)
     grade=ref.tone/source_tone
-    print("Retail cheek RGB",ref.tone,"body source RGB",source_tone,flush=True)
+    print("Retail cheek RGB",ref.tone,"body source RGB",source_tone,"CIELAB chroma correction",ref.chroma_shift,flush=True)
+    no_expression=encode(out,"body-expression-mask",np.zeros((4,4,4),dtype="u1"),"BC7_UNORM",a.texconv)
+    expression_slots=[key for key in face["textures"] if key.endswith("NormalMap") and any(
+        part in key for part in ("Cheek","Eyelid","Forehead","JawBig","Nose","Temple","Lip"))]
     for name,profile in profiles.items():
         profile["slots"][arm_lighting]=skin_lighting
         if name in ("Fingernails","Toenails"):continue
+        for slot in expression_slots:
+            profile["slots"][slot]=no_expression
         geometry=np.load(a.streams/streams[name]["file"])
         pos=geometry["position"].view("<f4").reshape(-1,3)
         uv=geometry["uv"].view("<f2").reshape(-1,2).astype(float)
@@ -269,6 +298,9 @@ def main():
         lut=np.zeros(labels.max()+1,dtype=int)
         lut[labels[good]]=np.flatnonzero(good)
         world=world.reshape(-1,3)[lut[labels]]
+        vertex_normals=unit(geometry["normal"].view("i1").reshape(-1,4)[:,:3].astype("f4"))
+        frame,_=raster(vertex_normals,faces,uv[faces],512)
+        surface_normal=unit(frame.reshape(-1,3)[lut[labels]])
         neck,edge=collar.at(world) if name in ("Body","Arms") else (None,None)
         perturb=collar.project_detail(world,neck,edge) if edge is not None else None
         slots=profile["slots"]
@@ -294,9 +326,15 @@ def main():
             pelvis=(1-smooth(.09,.15,np.abs(x)))*smooth(.72,.79,y)*(1-smooth(.94,1.015,y))
             pigment=scale(.44+.56*np.maximum(chest,pelvis))[:,:,None]
         clean=ref.tone+(fitted-ref.tone)*pigment
+        # One small chroma correction across connected tiles, before adding
+        # matched retail elbows and collar pixels. Preserve luminance and all
+        # local differences between regions of the fitted skin.
+        lab=cv2.cvtColor(np.clip(clean/255,0,1).astype("f4"),cv2.COLOR_RGB2LAB)
+        lab[:,:,1:]+=ref.chroma_shift
+        clean=cv2.cvtColor(lab,cv2.COLOR_LAB2RGB)*255
         if native_skin:
-            clean+=ref.tile(ref.color,(h,w))
-        damage=clean+ref.tile(ref.wear,(h,w)) if native_skin else clean.copy()
+            clean+=.20*ref.surface_sample(ref.color,world,surface_normal,(w,h))
+        damage=clean+ref.surface_sample(ref.wear,world,surface_normal,(w,h)) if native_skin else clean.copy()
         def transfer_arm(values,key):
             size=values.shape[1],values.shape[0]
             height_mask=1-smooth(1.285,1.331,world[:,:,1])
@@ -321,10 +359,7 @@ def main():
         slots["g_tNdFetchBaseColor02Map"]=encode(out,stem+"-wear-color",damage,color_fmt,a.texconv)
         with Image.open(slots[PACK]["file"]) as im:packed=np.array(im.convert("RGB"))
         dims=(packed.shape[1],packed.shape[0])
-        if native_skin:
-            xy=packed[:,:,1:3].astype("f4")
-            xy+=ref.tile(ref.relief,packed.shape[:2],normal=True)
-            packed[:,:,1:3]=np.clip(np.rint(xy),0,255)
+        pore_slope=.20*ref.surface_sample(ref.relief,world,surface_normal,dims,slopes=True) if native_skin else None
         if name=="Arms":
             packed=np.uint8(np.clip(np.rint(transfer_arm(packed.astype("f4"),"packed")),0,255))
         if edge is not None:
@@ -336,9 +371,17 @@ def main():
         tangent=np.frombuffer(game_tangents(geometry),"i1").reshape(-1,4)
         t=unit(tangent[:,:3].astype(float))
         b=unit(np.cross(normal,t))*(-np.sign(tangent[:,3,None]))
+        surface_axes=[]
         for band,axis in ((1,t),(2,b)):
             frame,_=raster(axis,faces,uv[faces],512)
             frame=unit(frame.reshape(-1,3)[lut[labels]])
+            surface_axes.append(frame)
+            if pore_slope is not None:
+                # Use the fitted tangent basis. The directly transferred retail
+                # elbows already contain their full native relief.
+                gain=1 if name!="Arms" else 1-cv2.resize(arms["weight"],dims).astype("f4")/255
+                slope=np.sum(pore_slope*cv2.resize(frame,dims),axis=2)
+                packed[:,:,band]=np.clip(np.rint(packed[:,:,band]+gain*slope),0,255)
             if perturb is not None:
                 # Fade the actual face perturbation in the body's own tangent
                 # basis, independently of the position-only shoulder AO.
@@ -376,17 +419,33 @@ def main():
         native_normal=encode(out,stem+"-skin-normal",nrm,"BC5_UNORM",a.texconv)
         slots["g_tNdFetchWrinkleBaseNormalMap"]=native_normal
         slots["g_tNdFetchNormal01Map"]=native_normal
+        if edge is not None:
+            # The retail face's base/wrinkle normal and packed normal are
+            # different maps, especially below the jaw. Match each native
+            # lighting input in its own tangent basis.
+            fade=cv2.resize(smooth(.44,.96,neck),dims)
+            for slot,field in collar.layer_delta.items():
+                layer=packed.copy()
+                for band,axis in enumerate(surface_axes,1):
+                    base=layer[:,:,band].astype("f4")-127.5 if slot.endswith("Normal01Map") else 0
+                    target=cv2.resize(np.sum(axis*field,axis=2),dims)
+                    layer[:,:,band]=np.clip(np.rint(127.5+(1-fade)*base+127.5*target),0,255)
+                if name=="Body":collar.constrain_normals(layer,geometry,t,b,slot)
+                nrm[:,:,:2]=layer[:,:,1:3]
+                slots[slot]=encode(out,stem+"-"+slot,nrm,"BC5_UNORM",a.texconv)
+            slots["g_tNdFetchWrinkleBaseNormalMap"]=slots["g_tNdFetchNormal01Map"]
         if name in ("Body","Skin Transition"):
             match_face_edge(packed,join if name=="Body" else welded,face,a.textures,[(PACK,"R")])
         if native_skin:
             for slot in ("g_tNdFetchCWetnessMask04Map","g_tNdFetchMudMask04Map",
-                         "g_tNdFetchDirtMask04Map","g_tNdFetchspecularMask04Map"):
+                         "g_tNdFetchDirtMask04Map","g_tNdFetchspecularMask04Map",
+                         "g_tNdFetchVolumeTranslucency04Map","g_tNdFetchSubsurfaceBlendMask01Map"):
                 with Image.open(slots[slot]["file"]) as im:
                     values=np.array(im.convert("L"))
                 size=(values.shape[1],values.shape[0])
                 detail_key="g_tNdFetchSkinSweat04Map" if slot=="g_tNdFetchCWetnessMask04Map" else slot
                 if detail_key in ref.surface:
-                    values=values.astype("f4")+ref.weather_detail(detail_key,world,size)
+                    values=values.astype("f4")+.12*ref.surface_sample(ref.surface[detail_key],world,surface_normal,size)[:,:,0]
                 if name=="Arms" and slot in ("g_tNdFetchCWetnessMask04Map","g_tNdFetchspecularMask04Map"):
                     values=transfer_arm(values.astype("f4"),"sweat" if slot=="g_tNdFetchCWetnessMask04Map" else "spec")
                 if edge is not None:

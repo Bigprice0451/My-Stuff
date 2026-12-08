@@ -174,8 +174,10 @@ private:
         const bool main_frame=caller==self->base_+normal_return_rva;
         // All copies receive the same paired mesh selection. Keep optional
         // equipment and view-distance changes confined to the foreground.
-        if(!main_frame && (!address(source)||!address(frame) ||
-           read<std::uint64_t>(frame,0x38)!=read<std::uint64_t>(source,0x58)))return;
+        // Auxiliary passes can start with a narrower native mask. Intersect
+        // that pass's own selection after the normal owner and asset checks.
+        // Skipping it on inequality lets stock garments through.
+        if(!address(source)||!address(frame))return;
         const auto hidden=!main_frame?0:self->gear_mask_?self->gear_mask_()&waist_accessories::all:
             waist_accessories::effective(self->gear_enabled_&&self->gear_enabled_(),0);
         // A connected Gear companion also needs OFF frames to publish native

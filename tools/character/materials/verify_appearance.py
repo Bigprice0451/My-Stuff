@@ -7,7 +7,7 @@ import struct
 import numpy as np
 from pak_material import Pak
 from native_collar import joined_head
-from build_appearance import read_dds, resources, skin_bindings, FACE_SURFACES, FACE_LIGHTING
+from build_appearance import read_dds, resources, skin_bindings, FACE_SURFACES, NAILS
 
 
 def check(original, output, streams, profiles):
@@ -39,11 +39,9 @@ def check(original, output, streams, profiles):
         if (b.string(b.pointer(m+8)).split("|")[-2]!=name.replace(" ","_") or
             b.unpack("<II",m+36)!=(info["vertices"],info["indices"])):
             raise ValueError("Unexpected native part "+name)
-        native=face if name in FACE_SURFACES else arms
+        native=arms if name in NAILS else face
         shader=b.material(b.pointer(m+80))
         expected_params=native["parameters"].copy()
-        if is_body and name not in ("Fingernails","Toenails"):
-            expected_params.update({key:face["parameters"][key] for key in FACE_LIGHTING})
         if shader["parameters"]!=expected_params or shader["shader"]!=native["shader"] or shader["name"]!=native["name"]:
             raise ValueError("Changed retail lighting controls")
         overrides=skin_bindings(name,profiles[name]) if is_body else {}
@@ -129,9 +127,27 @@ def check(original, output, streams, profiles):
         if uid in ids:
             fmt,w,h,mips,data=read_dds(ids[uid])
             begin=raw_start+b.unpack("<I",v+8)[0]
-            if (b.unpack("<I",v+40)[0]!=fmt or b.unpack("<3I",v+48)!=(mips,w,h) or
-                b.unpack("<I",v+16)[0] != (len(data)+65535)//65536*65536 or b.data[begin:begin+len(data)]!=data):
+            if (b.unpack("<I",v+40)[0]!=fmt or b.unpack("<3I",v+48)!=(mips,w,h)):
                 raise ValueError("Changed mip chain in "+str(ids[uid]))
+            # Read the final PAK through the retail upload layout. Comparing
+            # a contiguous copy of the DDS previously accepted scrambled mips.
+            cursor = 0
+            packed = memoryview(b.data)
+            source = memoryview(data)
+            offset = 0
+            for level in range(mips):
+                row_bytes = ((max(1, w >> level) + 3) // 4) * (8 if fmt in (71, 80) else 16)
+                rows = (max(1, h >> level) + 3) // 4
+                pitch = (row_bytes + 255) & ~255
+                offset = (offset + 511) & ~511
+                for row in range(rows):
+                    start = begin + offset + pitch * row
+                    if packed[start:start+row_bytes] != source[cursor:cursor+row_bytes]:
+                        raise ValueError(f"Invalid renderer row on {ids[uid].name}, mip {level}, row {row}")
+                    cursor += row_bytes
+                offset += pitch * rows
+            if cursor != len(data) or (offset + 65535) // 65536 * 65536 != b.unpack("<I", v+16)[0]:
+                raise ValueError("Invalid texture allocation on " + str(ids[uid]))
             seen.add(uid)
     if seen!=set(ids):
         raise ValueError("A shader references a missing DDS")

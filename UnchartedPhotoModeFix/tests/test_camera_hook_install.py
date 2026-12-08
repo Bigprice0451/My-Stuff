@@ -25,6 +25,14 @@ def between(text, first, last):
 def prepare(directory):
     source_path = PROJECT / "src/dllmain.cpp"
     text = source_path.read_text(encoding="utf-8-sig")
+    # The two adapters own independent initialization. Reject the exact
+    # regression that left both meshes visible after a free-camera failure.
+    appearance = text.index("if (!g_chloe_model_detail.install(")
+    settings = text.index("if (!resolve_patch_targets())", appearance)
+    manual = text.index("const bool manual_camera_ready =", settings)
+    hud = text.index("if (!g_aiming_hud.install(", manual)
+    if "return;" in text[manual:hud] or "g_initialization_state" in text[manual:hud]:
+        raise ValueError("Optional free camera failure terminates independent character initialization")
     functions = "struct ThreadSuspension" + between(
         text, "struct ThreadSuspension", "bool on_reshade_open_overlay(")
     constants = "constexpr std::uintptr_t photo_mode_active_rva" + between(

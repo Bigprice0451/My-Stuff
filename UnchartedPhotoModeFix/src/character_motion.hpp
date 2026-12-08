@@ -26,7 +26,7 @@ class CharacterMotion
     // changes of aim decay out without leaving the pelvis displaced.
     Vec3 recoil_drive(const Vec3 *grip, double dt,double now,const HipFrame &hips)
     {
-        if (!grip || !grip->finite()) { grip_primed_=false; fast_grip_motion_={}; ripples_={}; return {}; }
+        if (!grip || !grip->finite()) { grip_primed_=false; fast_grip_motion_={}; return {}; }
         const Vec3 before=previous_grip_;
         const Vec3 step=*grip-before;
         previous_grip_=*grip;
@@ -89,7 +89,16 @@ public:
             const auto recoil=rotate(world,recoil_drive(grip_from_chest,delta,now,hips));
             anchors[2]=anchors[2]+recoil;
             anchors[3]=anchors[3]+recoil;
-            offsets_ = solver_.advance(true,anchors,delta);
+            // The rear helpers inherit opposing leg swings. Use hip-center
+            // acceleration for gait, retaining a little local asymmetry.
+            const auto middle=(anchors[2]+anchors[3])*.5;
+            for(size_t i=2;i<4;++i) anchors[i]=middle+(anchors[i]-middle)*.22;
+            auto desired=solver_.advance(true,anchors,delta);
+            const double blend=-std::expm1(-delta/.068);
+            for(size_t i=0;i<4;++i) {
+                if(i<2) offsets_[i]=desired[i];
+                else offsets_[i]=offsets_[i]+(desired[i]*.38-offsets_[i])*blend;
+            }
             frame_=frame; time_=now; actor_data_=data; generation_=generation;
         }
         const double scale = std::clamp(intensity_percent,0,200) * .01;

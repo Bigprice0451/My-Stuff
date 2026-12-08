@@ -361,8 +361,9 @@ public:
         std::lock_guard guard(motion_mutex_);
         if (motion_enabled_.exchange(enabled) != enabled) motion_.reset();
     }
-    void next_motion_frame()
+    void next_motion_frame(bool aiming)
     {
+        motion_aiming_.store(aiming,std::memory_order_relaxed);
         if (motion_enabled()) motion_frame_.fetch_add(1, std::memory_order_relaxed);
     }
 
@@ -405,7 +406,7 @@ public:
         const chloe::Vec3 center=(positions[2]+positions[3])*.5;
         const chloe::Vec3 torso=chloe::Vec3{chest[3],chest[7],chest[11]}-center;
         if (!motion_.apply(owner.data,owner.generation,motion_frame_.load(std::memory_order_relaxed),
-                           std::chrono::duration<double>(now).count(),transform,positions,intensity,&grip_from_chest,&torso)) return;
+                           std::chrono::duration<double>(now).count(),transform,positions,intensity,motion_aiming_.load(std::memory_order_relaxed) ? &grip_from_chest : nullptr,&torso)) return;
         const auto ripple=motion_.ripple_pose(intensity);
         for (size_t i=0; i<positions.size(); ++i)
         {
@@ -413,7 +414,7 @@ public:
             v[3]=static_cast<float>(positions[i].x);
             v[7]=static_cast<float>(positions[i].y);
             v[11]=static_cast<float>(positions[i].z);
-            if (i>=2) chloe::apply_ripple_frame(v,hip_axis,torso,ripple);
+            if (i>=2) chloe::apply_ripple_frame(v,hip_axis,torso,ripple,i==2 ? -1. : 1.);
         }
     }
 
@@ -1391,6 +1392,7 @@ private:
     std::mutex motion_mutex_;
     std::atomic<bool> motion_enabled_{false};
     std::atomic<int> motion_intensity_{100};
+    std::atomic<bool> motion_aiming_{false};
     std::atomic<std::uint64_t> motion_frame_{1};
     chloe::CharacterMotion motion_;
     retained_breast_scale::Runtime retained_scale_;

@@ -3,6 +3,7 @@
 #include <TlHelp32.h>
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <cstring>
 #include <cstdlib>
