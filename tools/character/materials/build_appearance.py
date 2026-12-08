@@ -175,22 +175,32 @@ def material_resources(builder, files):
 FACE_SURFACES={"Native Head","Skin Transition","G9 Head"}
 
 
-NAILS={"Fingernails","Toenails"}
+FITTED_COLLAR = "Fitted Collar"
+# The retail arm permutation has no animated wrinkle sampler. Both sides
+# of the fitted collar use it, including its AO and tangent normal packing.
+ARM_SLOTS = {
+    "g_tNdFetchBaseColor01Map": "g_tNdFetchBaseColor01Map",
+    "g_tNdFetchBaseColor02Map": "g_tNdFetchBaseColor02Map",
+    "g_tNdFetchPack_AO_NR_01Map": "g_tNdFetchPack_AO_ANR_01Map",
+    "g_tNdFetchNormal02Map": "g_tNdFetchNormal02Map",
+    "g_tNdFetchSkinSweat04Map": "g_tNdFetchCWetnessMask04Map",
+    "g_tNdFetchPack_BL03_BL05Map": "g_tNdFetchLinearBlend03Map",
+    **{name: name for name in ("g_tNdFetchspecularMask04Map", "g_tNdFetchDirtMask04Map",
+                               "g_tNdFetchMudMask04Map", "g_tNdFetchBruiseBlend02Map",
+                               "g_tNdFetchNailIBLThicknessMap")},
+}
 
 
-def skin_bindings(name,profile):
-    if name not in NAILS:
-        return {k:v for k,v in profile["slots"].items() if k!="g_tNdFetchNailIBLThicknessMap"}
-    # Use the native exposed-skin shader below the collar. Its normal is
-    # packed with AO; its sweat and injury layers have different slot names.
-    slots=profile["slots"]
-    rename={"g_tNdFetchPack_AO_ANR_01Map":"g_tNdFetchPack_AO_NR_01Map",
-            "g_tNdFetchCWetnessMask04Map":"g_tNdFetchSkinSweat04Map",
-            "g_tNdFetchLinearBlend03Map":"g_tNdFetchPack_BL03_BL05Map"}
-    face_only={"g_tNdFetchWrinkleBaseNormalMap","g_tNdFetchNormal01Map",
-               "g_tNdFetchDetailNormal04Map","g_tNdFetchVolumeTranslucency04Map",
-               "g_tNdFetchSubsurfaceBlendMask01Map"}
-    return {rename.get(k,k):v for k,v in slots.items() if k not in face_only}
+def skin_bindings(name, profile):
+    slots = {dest: profile["slots"][source] for dest, source in ARM_SLOTS.items()}
+    if name in ("Body", "Arms", FITTED_COLLAR):
+        slots["g_tNdFetchPack_AO_NR_01Map"] = profile["exposed_skin_pack"]
+    return slots
+
+
+def section_stream(pak, streams, folder, section):
+    data = joined_head(pak, streams, folder, section)
+    return {"data": data, "vertices": len(data["position"]) // 12, "indices": len(data["indices"]) // 2}
 
 
 def shaders(b, profiles, textures):
@@ -213,7 +223,7 @@ def shaders(b, profiles, textures):
     target_page=b.links[geometry[0],geometry[1]+64]
     target_offset=struct.unpack_from("<Q",b.pages[geometry[0]],geometry[1]+64)[0]
     for i,(name,profile) in enumerate(profiles.items(),count):
-        parent=arms if name in NAILS else face
+        parent=arms
         slots=skin_bindings(name,profile)
         new_tex=p.pointer(parent+40)
         n=p.unpack("<I",parent+64)[0]
@@ -360,6 +370,8 @@ def meshes(b, streams, folder, materials, template_index=8, collar=None):
             if p.data[p.pointer(desc+24*k+8)]!=semantic:
                 raise ValueError("Unexpected native vertex stream layout")
             payload=atlas.encode(src["position"]) if semantic==11 else src[channel].tobytes()
+            if semantic==11 and name==FITTED_COLLAR:
+                payload=collar.head.encode(src["position"])
             if semantic==11 and collar is not None and name in ("Body","Arms"):
                 payload=collar.blend(src["position"],payload)
             if semantic==3:
@@ -407,7 +419,7 @@ def main():
         raise ValueError("Supply a separate workspace output")
     streams=json.loads((a.streams/"streams.json").read_text())
     profiles=json.loads(a.profiles.read_text())
-    if set(streams)!=set(profiles)|{"Native Head"}:raise ValueError("Surface registries disagree")
+    if set(streams)!=(set(profiles)-{FITTED_COLLAR})|{"Native Head"}:raise ValueError("Surface registries disagree")
     b=Builder(a.original)
     if a.head:
         if a.original.name.lower()!="chloe-head.pak":raise ValueError("Expected retail head PAK")
@@ -416,19 +428,20 @@ def main():
         face_shader=b.source.pointer(b.source.pointer(g+40)+face_index*176+80)
         index=(face_shader-b.source.pointer(g+72))//208
         materials={"Native Head":(b.location(face_shader),index)}
-        joined=joined_head(b.source,streams,a.streams)
-        streams={"Native Head":{"data":joined,"vertices":len(joined["position"])//12,"indices":len(joined["indices"])//2}}
+        streams={"Native Head":section_stream(b.source,streams,a.streams,"face")}
         meshes(b,streams,a.streams,materials,face_index)
         files={}
     else:
         if a.original.name.lower()!="chloe.pak":raise ValueError("Expected retail body PAK")
         collar=CollarAtlas(InteractionAtlas(Pak(a.original.with_name("chloe-head.pak")),True),a.streams,streams)
+        neck=section_stream(Pak(a.original.with_name("chloe-head.pak")),streams,a.streams,"collar")
         streams={k:v for k,v in streams.items() if k not in FACE_SURFACES}
+        streams[FITTED_COLLAR]=neck
         profiles={k:v for k,v in profiles.items() if k in streams}
         files={v["sha256"]:(v["sha256"],Path(v["file"])) for name,s in profiles.items() for v in skin_bindings(name,s).values()}
         textures=material_resources(b,files)
         materials=shaders(b,profiles,textures)
-        meshes(b,streams,a.streams,materials,collar=collar)
+        meshes(b,streams,a.streams,materials,template_index=9,collar=collar)
     a.output.parent.mkdir(exist_ok=True,parents=True)
     stage=a.output.with_suffix(".building")
     try:

@@ -8,9 +8,9 @@ The private character build uses the Lost Legacy Genesis 9 Chloe head and skin, 
 
 ## Materials
 
-The original face and the replacement skin use the same retail face shader. The body supplies its own pigment, normals, subsurface, thickness and weather textures. Neutral expression masks keep the face animation localized to the original head. Fingernails and toenails use the exposed-arm material. The original outfit keeps its retail bindings.
+The original face uses its retail expression material. Every fitted surface, including the two neck rings and both leg variants, uses Chloe's retail exposed-arm skin shader. The shirt and face shaders both enable animated wrinkle normals and wrinkle occlusion. The body package includes a garment wrinkle atlas. Zeroing the facial expression masks leaves those inputs active. The exposed-arm shader has no wrinkle sampler or wrinkle option. It supplies skin, wetness, mud, dirt and damage layers.
 
-The alternate head draws the original face and two fitted neck rings with the retail face material. The lower ring meets the body at shared positions. `native_collar.py` projects the rings onto the original face texture. The body baker samples both the retail color maps and the packed normal map along that contour. It rotates the face's normal-map detail into the body's tangent frame so the two materials direct a highlight the same way. A graduated 7.4 cm transition blends into the fitted shoulders. The dynamic weather coordinates converge at the same join. The base, wrinkle, secondary and detail normals are transferred separately at the lower ring. Matching the packed normal alone leaves a visible collar in changing light.
+The fitted neck rings are in the body PAK. Their inner edge follows the original face UVs and joint weights. Their outer edge meets the fitted torso. Both sides of the outer join use the same shader. The face stores the normal that directs highlights in a separate texture from its ambient normal. `author_exposed_skin.py` puts the highlight normal in the green and blue channels expected by the exposed-arm shader, with occlusion in red. It samples the circumference four times per millimetre and fits the neighboring torso texels to the retail neck pigment and lighting direction. The correction tapers into adjacent texels.
 
 `bake_retail_arms.py` projects the two uncovered retail arm meshes onto the fitted arm UVs. Each correspondence samples the clean and worn color, occlusion, surface normal, specular and sweat maps. The projection rejects distant or back-facing donors and fades out under the stock sleeve. The packer transfers native elbow deformation weights through the same triangle correspondences. The fitted arm keeps its own joint weights outside that elbow region.
 
@@ -67,16 +67,19 @@ python -B materials/bake_retail_arms.py "$retail/chloe.pak" $textures "$streams/
 if ($LASTEXITCODE) { throw "Could not project retail arms" }
 python -B materials/author_skin.py $retail $textures $streams "$physical/skin-inputs.json" $texconv $authored --retail-arms $armBake --uhs-detail $uhsDetail --source-surface "$out/source-surface.npz"
 if ($LASTEXITCODE) { throw "Could not author retail skin" }
+$exposed = Join-Path $out 'exposed-skin'
+python -B materials/author_exposed_skin.py "$authored/skin-inputs.json" "$retail/chloe-head.pak" $textures $streams $texconv $exposed
+if ($LASTEXITCODE) { throw "Could not adapt materials to exposed skin" }
 foreach ($file in 'chloe.pak','chloe-head.pak') {
     $options = @()
     if ($file -eq 'chloe-head.pak') { $options = @('--head') }
-    python -B materials/build_appearance.py "$retail/$file" $streams "$authored/skin-inputs.json" "$out/native/$file" @options
+    python -B materials/build_appearance.py "$retail/$file" $streams "$exposed/skin-inputs.json" "$out/native/$file" @options
     if ($LASTEXITCODE) { throw "Could not build $file" }
-    python -B materials/verify_appearance.py "$retail/$file" "$out/native/$file" "$streams/streams.json" "$authored/skin-inputs.json" "$out/$file.checks.json"
+    python -B materials/verify_appearance.py "$retail/$file" "$out/native/$file" "$streams/streams.json" "$exposed/skin-inputs.json" "$out/$file.checks.json"
     if ($LASTEXITCODE) { throw "Could not verify $file" }
 }
 python -B materials/verify_complexion.py "$out/source-surface.npz" "$out/face.json" $textures "$authored/skin-inputs.json" "$out/neck-check.json" --head "$retail/chloe-head.pak" --streams $streams --physical "$physical/skin-inputs.json"
-python -B materials/verify_skin_transfer.py "$out/native" $textures "$authored/skin-inputs.json" $armBake "$out/transfer-check.json"
+python -B materials/verify_skin_transfer.py "$out/native" $textures "$exposed/skin-inputs.json" $armBake "$out/transfer-check.json"
 if ($LASTEXITCODE) { throw "Skin transfer failed" }
 python -B ../chloe_actor_archive.py 'D:\ChloeInput\actor77.psarc' "$out/native" "$out/install/actor77.psarc"
 ```
@@ -87,7 +90,7 @@ The final archive builder keeps 3,121 other entries intact and verifies each sto
 
 The PAK verifier checks shader controls, texture identities and the compressed payload at every mip level, ownership of retail submesh streams, normalized joint weights and each LOD reference. The complexion verifier also measures how much the final outer-shoulder occlusion differs from the fitted bake and checks that dirt and mud have distinct maps. The seam test compares the decoded body coverage maps against the retail face at every shared UV boundary sample.
 
-The transfer check reads the final packed streams and decoded textures. It measures the angular difference in the direction light sees at the neck, the weather-UV discontinuity and the fitted elbow color against its retail donor. Rebuild the projected arm atlas whenever the fitted mesh, pose, UVs or donor textures change.
+The transfer check reads the final packed streams and decoded textures. It checks identical joint weights and samples both neck boundaries at one-millimetre intervals, reporting clean and worn pigment and lighting error separately for each side. The package verifier rejects any wrinkle sampler or wrinkle shader option on the fitted skin. It measures the angular difference in the direction light sees at the neck, the weather-UV discontinuity and the fitted elbow color against its retail donor. Rebuild the projected arm atlas whenever the fitted mesh, pose, UVs or donor textures change.
 
 Character visibility initializes before the optional free camera. If the menu reports that the model is loading, the appearance control still accepts a selection. A failed geometry read is retried when the renderer next visits that LOD. Auxiliary passes intersect the selected outfit with their own visibility mask. Check both outfits after a reload and inspect the chest and knees in sunlight and water. ReShade's log records character adapter startup separately from camera errors.
 

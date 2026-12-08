@@ -52,8 +52,10 @@ class CollarProjection:
         return uv
 
 
-def joined_head(pak, streams, folder):
+def joined_head(pak, streams, folder, section="joined"):
     """Weld the collar to its face by position, weights, material UV and normal."""
+    if section not in ("joined", "face", "collar"):
+        raise ValueError("Unknown head section " + section)
     projection=CollarProjection(pak)
     verts={}
     boundary={}
@@ -68,6 +70,14 @@ def joined_head(pak, streams, folder):
             packed_weights=src["weights"]
             skin=src["influences"].view("<u4").reshape(-1,2)
             tris=src["indices"].view("<u2").reshape(-1,3)
+            if section == "face" and part in RINGS:
+                continue
+            if section == "collar" and part == "Native Head":
+                # The fitted ring still needs the correct copy at a split native UV.
+                for point,coord in zip(xyz,uv):
+                    if point[1]<1.5:
+                        boundary.setdefault(tuple(point.round(5)),[]).append(coord.copy())
+                continue
             projected=uv.copy() if part=="Native Head" else projection.project(xyz).astype("<f2")
             faces=[]
             for face in tris:

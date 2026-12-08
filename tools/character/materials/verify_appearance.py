@@ -7,7 +7,7 @@ import struct
 import numpy as np
 from pak_material import Pak
 from native_collar import joined_head
-from build_appearance import read_dds, resources, skin_bindings, FACE_SURFACES, NAILS
+from build_appearance import read_dds, resources, skin_bindings, FACE_SURFACES, FITTED_COLLAR, section_stream
 
 
 def check(original, output, streams, profiles):
@@ -39,13 +39,20 @@ def check(original, output, streams, profiles):
         if (b.string(b.pointer(m+8)).split("|")[-2]!=name.replace(" ","_") or
             b.unpack("<II",m+36)!=(info["vertices"],info["indices"])):
             raise ValueError("Unexpected native part "+name)
-        native=arms if name in NAILS else face
+        native=arms if is_body else face
         shader=b.material(b.pointer(m+80))
         expected_params=native["parameters"].copy()
         if shader["parameters"]!=expected_params or shader["shader"]!=native["shader"] or shader["name"]!=native["name"]:
             raise ValueError("Changed retail lighting controls")
         overrides=skin_bindings(name,profiles[name]) if is_body else {}
         shader_address=b.pointer(m+80)
+        if is_body:
+            # Independent release check: a face/cloth shader can read the
+            # actor-wide garment atlas even with zero-valued expression maps.
+            flags = {b.string(b.pointer(b.pointer(shader_address+16)+8*k))
+                     for k in range(b.unpack("<I",shader_address+56)[0])}
+            if any("WRINKLE" in flag for flag in flags) or any("Wrinkle" in k for k in shader["textures"]):
+                raise ValueError("Fitted skin reads wrinkle normals or shadows: "+name)
         rows=b.pointer(shader_address+40)
         for ordinal in range(b.unpack("<I",shader_address+64)[0]):
             row=rows+40*ordinal
@@ -163,7 +170,7 @@ if __name__=="__main__":
     streams=json.loads(args.streams.read_text())
     profiles=json.loads(args.profiles.read_text())
     if args.original.name.lower()=="chloe-head.pak":
-        expected=joined_head(Pak(args.original),streams,args.streams.parent)
+        expected=joined_head(Pak(args.original),streams,args.streams.parent,"face")
         streams={"Native Head":{"vertices":len(expected["position"])//12,"indices":len(expected["indices"])//2}}
         built=Pak(args.built)
         geom=built.geometry()
@@ -176,7 +183,9 @@ if __name__=="__main__":
                 raise ValueError("Retail collar projection differs in the packaged head")
         profiles={}
     else:
+        neck=section_stream(Pak(args.original.with_name("chloe-head.pak")),streams,args.streams.parent,"collar")
         streams={k:v for k,v in streams.items() if k not in FACE_SURFACES}
+        streams[FITTED_COLLAR]=neck
     result=check(args.original,args.built,streams,profiles)
     args.report.write_text(json.dumps(result,indent=2)+"\n")
     print(result)
