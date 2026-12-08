@@ -1,0 +1,8 @@
+{
+  "source": "D:\\Uncharted Legacy Mod Staging\\ReleaseWorkspace\\2026-09-24-Nexus-1.0.17-U4\\PoseLibrary\\18AF-live-52784-repeated-move-failure.json",
+  "source_sha256": "32c35a3b1861f326f5c8e7fb7abf2f4b9dbfec6e3624558c4ec7562cedb21a63",
+  "fixture_sha256": "b4d3ccac58fb635ff7cc0b8c96c5ce4112ddef8eeb4464febc7b8062c9ffe0d1",
+  "queries": 728,
+  "hidden": 266,
+  "validation": "Offline NumPy oracle of retained native parent geometry; not new live validation"
+}

@@ -1,11 +1,20 @@
-# Uncharted Chloe Addon 1.0.18 — source code
+# Uncharted Chloe Addon
+
+The editable development source includes the recovered 1.0.19 rendering controls, the Nude Chloe appearance and footwear controls, independent secondary motion with directional recoil, the Queen's Ruby Bracelet refresh fix and supported-executable diagnostics. The versioned ZIP below is the historical 1.0.18 release.
+
+- [Build the native add-ons](BUILD.md)
+- [Prepare and verify the private character and skin](CHARACTER-APPEARANCE.md)
+- [Configure and test secondary motion](CHARACTER-PHYSICS.md)
+- [Diagnose game-build compatibility](COMPATIBILITY.md)
+- [Recover an older add-on or embed exact source in future builds](tools/reshade-recovery/README.md)
+
+## Historical 1.0.18 source archive
 
 [Download the complete 1.0.18 source](Uncharted-Chloe-1.0.18-Source.zip?raw=true)
 
 [Build instructions](BUILD.md)
 
-This repository holds the source for **1.0.18**, the release uploaded to Nexus
-on 26 September 2026. It does not contain the later 1.0.19 DLSS update or UI repair.
+The linked ZIP contains the source for **1.0.18**, uploaded to Nexus on 26 September 2026.
 
 The ZIP contains all 571 files from the checked source review: both add-ons,
 C++/assembly/HLSL sources, generated data, vendored build dependencies, tests,

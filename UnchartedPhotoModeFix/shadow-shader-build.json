@@ -1,0 +1,11 @@
+{
+  "source_sha256": "dad7f41ebcd489bfb81a24ce868e6fd111b2e0a7ca62d3a4769bafc82940d769",
+  "dxc": "D:\\Uncharted Legacy Mod Staging\\BuildTools\\DXC-v1.8.2505.1\\bin\\x64\\dxcompiler.dll",
+  "dxc_sha256": "5888d3e590f5bfd8743484e7f31313996734adec5741506271a5c6368cbe8ba9",
+  "binaries": {
+    "resolve_reference": "77fbd642e9eb9deedafed94918f63482e3b608d57a142d58218108227a2406e2",
+    "resolve_blend": "dfc32e4cc748e32a686ad59ea573013c4a3d6ae03517319d49ea120718937d67",
+    "prepass_reference": "cfb77dd5aaf37f833d1ebdda38d23749043c5f0dfd3a0ad824d28b0ba63d9bd9",
+    "prepass_blend": "5b3e954014f39ebcfdc3f909196a1cc488d21081ea25abc26e07bab4f29892ed"
+  }
+}
