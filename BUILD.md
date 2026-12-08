@@ -1,3 +1,14 @@
+# Build the current development add-ons
+
+Open PowerShell at the repository root with LLVM-MinGW's `x86_64-w64-mingw32-clang++` on PATH. The two directories use the same vendored ReShade headers and MinHook sources.
+
+```powershell
+& ./UnchartedChloeGear/build.ps1 -CompileOnly
+& ./UnchartedPhotoModeFix/build.ps1 -CompileOnly
+```
+
+Each script writes its add-on into its own `build` directory. For standalone motion, equipment and compatibility checks see [secondary motion](CHARACTER-PHYSICS.md) and [compatibility](COMPATIBILITY.md). The complete historical harness also uses local retail game fixtures. Build the separate private actor archive using [the character instructions](CHARACTER-APPEARANCE.md).
+
 # Build the 1.0.18 addons
 
 ## Requirements

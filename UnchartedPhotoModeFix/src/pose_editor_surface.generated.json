@@ -1,0 +1,87 @@
+{
+  "regions": [
+    "torso",
+    "head",
+    "l_breast",
+    "r_breast",
+    "l_clavicle",
+    "r_clavicle",
+    "l_upper_arm",
+    "r_upper_arm",
+    "l_forearm",
+    "r_forearm",
+    "l_hand",
+    "r_hand",
+    "l_thigh",
+    "r_thigh",
+    "l_shin",
+    "r_shin",
+    "l_foot",
+    "r_foot",
+    "l_thumb",
+    "r_thumb",
+    "l_index",
+    "r_index",
+    "l_middle",
+    "r_middle",
+    "l_ring",
+    "r_ring",
+    "l_pinky",
+    "r_pinky"
+  ],
+  "surfaces": [
+    {
+      "name": "chloe|geometry_grp|u4_chloe_body_new|boots_lod0|boots_lodShape0_shader3_merged_partition0",
+      "vertices": 3471,
+      "triangles": 4952
+    },
+    {
+      "name": "chloe|geometry_grp|u4_chloe_body_new|pants_lod0|pants_lod0Shape_shader4_merged_partition0",
+      "vertices": 8191,
+      "triangles": 12254
+    },
+    {
+      "name": "chloe|geometry_grp|u4_chloe_body_new|pants_lod0|pants_lod0Shape_shader4_merged_partition1",
+      "vertices": 3240,
+      "triangles": 4992
+    },
+    {
+      "name": "chloe|geometry_grp|u4_chloe_body_new|jacket_lod0|jacket_lod0Shape_shader6_merged_partition0",
+      "vertices": 4308,
+      "triangles": 7184
+    },
+    {
+      "name": "chloe|geometry_grp|u4_chloe_body_new|chloe_body|chloe_bodyShape_shader7_merged_partition0",
+      "vertices": 85,
+      "triangles": 112
+    },
+    {
+      "name": "chloe|geometry_grp|u4_chloe_body_new|chloe_body|chloe_bodyShape_shader8_merged_partition0",
+      "vertices": 6624,
+      "triangles": 12502
+    },
+    {
+      "name": "chloe|geometry_grp|u4_chloe_body_new|chloe_body|chloe_bodyShape_shader8_merged_partition1",
+      "vertices": 6540,
+      "triangles": 12370
+    },
+    {
+      "name": "chloe-head-lod3|geometry_grp|u4_chloe_head_new|head_fma_lod0_LOD3|head_fma_lod0_LODShape3_shader9_merged_partition0",
+      "vertices": 70,
+      "triangles": 53
+    },
+    {
+      "name": "chloe-head-lod3|geometry_grp|u4_chloe_head_new|head_fma_lod0_LOD3|head_fma_lod0_LODShape3_shader10_merged_partition0",
+      "vertices": 376,
+      "triangles": 452
+    }
+  ],
+  "vertices": 32905,
+  "influences": 142178,
+  "triangles": 54871,
+  "bvh_nodes": 16383,
+  "hierarchy_sha256": "13b24c6068d6ef42be0ca683be94d8d891477fa09dc2c8dd1de84672c37d5109",
+  "body_sha256": "38fab45158b9210988771ec81fb7491b0714f6b8d4defd3d583f6636308b01d6",
+  "head_sha256": "e6ee8eb24ec72102c03bb82b23001069b089c07acd30259b46706a4b22a84486",
+  "generated_sha256": "db8e2e0fae44e17e66efe3f6ecdbfb65abae19dd7d7e2907e7ece133be48b634"
+}

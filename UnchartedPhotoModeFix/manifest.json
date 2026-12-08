@@ -1,0 +1,2412 @@
+[
+  {
+    "path": "Build-NativeDependencies.ps1",
+    "sha256": "ac054427d8d6f296a3ab526d58a2cb9b02ae0feff378e34c57cbe19082a317da",
+    "size": 1086
+  },
+  {
+    "path": "build.ps1",
+    "sha256": "1a6ecb2fca7e17be8b44d30585d1c438008b6987cdce11f7d93b9986ed490b29",
+    "size": 12439
+  },
+  {
+    "path": "CAMERA-PERFORMANCE.md",
+    "sha256": "deb394abe8e426fdbb502893cf0b4490510ddb86cc81536b9fb28e1720e9cf19",
+    "size": 1516
+  },
+  {
+    "path": "CAMERA-REGRESSION-CHECKS.md",
+    "sha256": "f891f3829afb356146573f14537d3f176d5c2e5ae071b0daad13f93f358c607d",
+    "size": 6305
+  },
+  {
+    "path": "CAMERA-SHORTCUT.md",
+    "sha256": "37126ad681a76093b5ae08c7f3dbedc3fef490b1b06d029a009cecccbec05d23",
+    "size": 6292
+  },
+  {
+    "path": "CHLOE-MODEL-DETAIL.md",
+    "sha256": "bd420fdfb30b04c05ad6a8aae2e2d0dc3b0d801a7ad3e2a20c001ad2ddf3058e",
+    "size": 6799
+  },
+  {
+    "path": "CUTSCENE-HIP-ROTATION-1.0.14.md",
+    "sha256": "a912af08695a5d81a912fc5e8f446cf553dcaa1860e357dce1329e19a9da45c7",
+    "size": 2894
+  },
+  {
+    "path": "CUTSCENE-PAUSE.md",
+    "sha256": "1e8468036523a1825b0676ce4420eae1314aaa67c8006c4d0d1a59151ec0767e",
+    "size": 4628
+  },
+  {
+    "path": "CUTSCENE-SHORTCUT-AND-LAYOUT.md",
+    "sha256": "9bdbb3c2d5193e224b8204add28a6d2dc434e66db085fbc046feac4ff00b9c55",
+    "size": 4860
+  },
+  {
+    "path": "DLSS5-INTEGRATION.md",
+    "sha256": "5b0a3d9a3730437d9188e1abfe63231cefe6657792bdd96cf6b5c1b7280be5e3",
+    "size": 6051
+  },
+  {
+    "path": "EQUIPMENT-VISIBILITY.md",
+    "sha256": "7c9cea93c15d9d2f52cdee2c4c7ce048c73f4a429ca0201f9c2900bbcab60e77",
+    "size": 7256
+  },
+  {
+    "path": "HAND-POSES.md",
+    "sha256": "34aefde71febc8a2978ee991d43a6086b08146e93f4edf192914a36a66061d66",
+    "size": 3459
+  },
+  {
+    "path": "HAND-REFINEMENT-1.0.13.md",
+    "sha256": "7840dd6200d10b3fdc70ad006cb486adf635758c9251e0b798b74b503b83e654",
+    "size": 1429
+  },
+  {
+    "path": "Install-SealedAddon.ps1",
+    "sha256": "7ad2754d89c668afb6326ba6de5758d0fe3750b4c7c3848c8a29c632115e4cd3",
+    "size": 18798
+  },
+  {
+    "path": "INTERACTION-CAMERAS.md",
+    "sha256": "e3a1c8469a8454498b2b5263bcd09b3be6092201ffa38ca1d0498de11d6d8896",
+    "size": 25020
+  },
+  {
+    "path": "LEDGE-ENTRY-OVERHEAD.md",
+    "sha256": "2482e54ef204f13b1e5688ad2b86050731f07a2a66e34011f8c5814b2a810b30",
+    "size": 1930
+  },
+  {
+    "path": "LEDGE-HIP-FOLLOW.md",
+    "sha256": "0234009b83a53b8caba1bb6379ed313adcc8e533a0af65c3821d2e9d704d5727",
+    "size": 11994
+  },
+  {
+    "path": "NATIVE-LOCKPICK-CAMERA.md",
+    "sha256": "4133bbaec33d61c35a536b42f421c0f445fbf865e8d276a5947314311e6b0469",
+    "size": 10810
+  },
+  {
+    "path": "OPTIMIZATION-1.0.10.md",
+    "sha256": "2649a49e7a8411daac64b74d2b9d31306a193f88ebac4e5026634c6f6c549330",
+    "size": 6461
+  },
+  {
+    "path": "OUTFIT-CAMERA-GATE.md",
+    "sha256": "955fb17009ba6206a8657ff07350af2ebd7406e60303f2819524e6331d6d73f2",
+    "size": 3537
+  },
+  {
+    "path": "PHOTO-MENU-AND-HAND-LOCKS.md",
+    "sha256": "efa22e9188eb330ee9525a21dd0aeb78c30e02471d922b4f37acb16c9f717622",
+    "size": 5457
+  },
+  {
+    "path": "PHOTO-MODE-NATIVE.md",
+    "sha256": "2ffbda2f8ebec9ca028075d092e3ccae231a4cbcb772f4cfa79a45f6747b4dac",
+    "size": 6914
+  },
+  {
+    "path": "PHOTO-STUDIO-NAVIGATION.md",
+    "sha256": "41c7ee26c0d29a27f1e758c50f7dfd5eef613e89ca286dd759ce83030afa1939",
+    "size": 2545
+  },
+  {
+    "path": "prepare_native_taa_minhook.py",
+    "sha256": "a3d7e17877eade38d9031ab38c88c115736f74e66fe335dd79d3637a2c3c6de7",
+    "size": 2201
+  },
+  {
+    "path": "README.md",
+    "sha256": "a38e314040469e0459ccc99b38f4ce7e8dd27d3c26b1d2ce17c1843b7d7613a9",
+    "size": 7295
+  },
+  {
+    "path": "Recorder/sample_transition_performance.py",
+    "sha256": "c043f505b55125628f5f57c170cb9d71e6fcf0c549e43402870f754ace196e41",
+    "size": 34779
+  },
+  {
+    "path": "Recorder/shadow_telemetry.py",
+    "sha256": "af78b44f579ef5a19d857a4d7c5885809d311211a2ad6a8716b0ceb7011b00b0",
+    "size": 6670
+  },
+  {
+    "path": "Recorder/test_shadow_telemetry.py",
+    "sha256": "fad57a3f40815ceb739533ede372a1ba2857e3f167961351b3a7f4ab9ba9e61e",
+    "size": 4961
+  },
+  {
+    "path": "RENDER-RESOLUTION.md",
+    "sha256": "d596fe48c6e8a5ab627752ed51088a842bd497663914ca08cfba92e09882d342",
+    "size": 2587
+  },
+  {
+    "path": "SELECTIVE-WAIST-ACCESSORIES.md",
+    "sha256": "03b7317eff88e1043081228fb281e99158bb3f79daec912637159c94e0756849",
+    "size": 2448
+  },
+  {
+    "path": "SHADER-CAPTURE.md",
+    "sha256": "011e678cb0ce76fcf4c50c5e1058f99368d07af459d53c33ba939aa0ee714b8c",
+    "size": 5244
+  },
+  {
+    "path": "SHADOW-CASCADE-BLEND.md",
+    "sha256": "5347c8cf72797d7a5dda081c8d2e6d6f0917e860a1d85b248f70586b5d839b7f",
+    "size": 6295
+  },
+  {
+    "path": "SHADOW-RESOLUTION.md",
+    "sha256": "98f10a90b626bb5a3f33ddd3272d726298ed4139a4eee9dd679a87cdb305ed7f",
+    "size": 11615
+  },
+  {
+    "path": "shadow-shader-build.json",
+    "sha256": "b7f2150da28b248be791abea6a83fdd7116da6af78c2826d59e254f4c4d7a0de",
+    "size": 669
+  },
+  {
+    "path": "src/accessory_gpu_transfer.hpp",
+    "sha256": "1147b8eeb3fdd63ebdd5402ab07881ef4f6087fdfa5a7ac89dea561be456977f",
+    "size": 16079
+  },
+  {
+    "path": "src/accessory_pose.hpp",
+    "sha256": "9faccaaf4de86d468a652c7a9eee98fd742c8348ce029b0c07ba38559961a71c",
+    "size": 4805
+  },
+  {
+    "path": "src/accessory_shape.hpp",
+    "sha256": "e3125c83e6cc001617e75b2fb519340b6542de773a0c6fe638e8862dbc8de6a9",
+    "size": 5774
+  },
+  {
+    "path": "src/accessory_shape_store.hpp",
+    "sha256": "ce86d8ff79cef7ed099833cf6da6be81737ac8aff7adc620108679c0665b5161",
+    "size": 13392
+  },
+  {
+    "path": "src/accessory_store.hpp",
+    "sha256": "9a9c2c297ce4100237c84a549d9f5431b3b0d00109550ee8ada5db3918bf57fa",
+    "size": 9167
+  },
+  {
+    "path": "src/accessory_ui.hpp",
+    "sha256": "8eaf09721f83b43ece508c874506148415abbd54ede5c5b639f410f69dc2e479",
+    "size": 5282
+  },
+  {
+    "path": "src/accessory_visibility.hpp",
+    "sha256": "da30d370e6c459cffe553f3eab6b34cd862a9324825df194a4175e2daec05b69",
+    "size": 557
+  },
+  {
+    "path": "src/aim_camera_profile.hpp",
+    "sha256": "9b613e0d2f85ff0d31581b72a6b6b5dffe7672bc6dff85bc0abf05f7b2c5440f",
+    "size": 1322
+  },
+  {
+    "path": "src/aiming_hud_opacity.hpp",
+    "sha256": "5c469d367550ed02addc679160efa970a9ca5749b6076a715bff56a912687c52",
+    "size": 5132
+  },
+  {
+    "path": "src/body_gear_visibility.hpp",
+    "sha256": "03409c19b3592a96602c6066f03f03a7eef73aabc05ea5c22251f0ad2fd9fed8",
+    "size": 7931
+  },
+  {
+    "path": "src/body_pose_base_cache.hpp",
+    "sha256": "68783587f3f0d225bfb5c5d981846b23f864ca8f73cb86597ef0aa9423197fe6",
+    "size": 3489
+  },
+  {
+    "path": "src/body_pose_commands.hpp",
+    "sha256": "e5af6ca119b903fb5f47513f1f0ccaaa2e4a49584dd9b0e52c10f0be14b622cb",
+    "size": 4908
+  },
+  {
+    "path": "src/body_pose_data.hpp",
+    "sha256": "f4e56e97c537a49696c9ac3397c045203bf470e355e8c305d20fcf3bedd61f8c",
+    "size": 1547
+  },
+  {
+    "path": "src/body_pose_library.generated.hpp",
+    "sha256": "f9ac5ec98932611fb69948d8540c9072252aa939735f9c4a88b28de6a3cfdd87",
+    "size": 44903145
+  },
+  {
+    "path": "src/body_pose_runtime.hpp",
+    "sha256": "048d155f56ef621ab091d202a21aa4de7e2d7641e69fd0c8d5a9f7676d4647ce",
+    "size": 72831
+  },
+  {
+    "path": "src/camera_bookmark_session.hpp",
+    "sha256": "453ebc615a3089be47ea61946127ea72195cd2796b0eb65d0026af46ba1df5a2",
+    "size": 6843
+  },
+  {
+    "path": "src/camera_bookmarks.hpp",
+    "sha256": "c1f423747efe455b1a5fc8a7c9df8acf3a8ff8ce407b69e9fe04871091204bd2",
+    "size": 23413
+  },
+  {
+    "path": "src/camera_curve_transition.hpp",
+    "sha256": "eb7b3217fa3d3b517c877cfe4af43cbbac6d3877cb6fbad727e870dde8a2d28a",
+    "size": 3439
+  },
+  {
+    "path": "src/camera_switch.hpp",
+    "sha256": "19603ab42126b3e9b4b9d82d0ac0f62e7a0931acc5f9407043dd1c69cc3536ac",
+    "size": 3860
+  },
+  {
+    "path": "src/camera_switch_controls.hpp",
+    "sha256": "8fccf45c6f1a99d6c79134b82821c694192f40dc56e12adbda72faaef3ad191f",
+    "size": 6744
+  },
+  {
+    "path": "src/camera_switch_telemetry.hpp",
+    "sha256": "f809eaa4f2842570c20945add1d5d8b990c7919367835c73098cba259e107426",
+    "size": 1792
+  },
+  {
+    "path": "src/character_transform.hpp",
+    "sha256": "c264cd1f4e5500be927c22d56be8a83bd6cefd688bb40ef548b93d92d01c34fa",
+    "size": 2594
+  },
+  {
+    "path": "src/chloe_model_detail.hpp",
+    "sha256": "6e178ca8b8466d969a5fe7a36566254c1f142309fe904a135f61e3ea58b3deec",
+    "size": 10218
+  },
+  {
+    "path": "src/cinematic_rewind_attachments.hpp",
+    "sha256": "0a139403d2e763782338710bd9d03aa77f8d0d45ee28467c882b3b5914e2dd29",
+    "size": 2717
+  },
+  {
+    "path": "src/cinematic_rewind_coordinator.hpp",
+    "sha256": "e1b39cbbc327856a37f1ebf3aa9019f7c480c67ab924b69d4559ae7cf217569f",
+    "size": 9465
+  },
+  {
+    "path": "src/cinematic_rewind_input.hpp",
+    "sha256": "47d42194beafff981715e5da7da2b7d2de94b6bafce4372c4a354b142bdca38b",
+    "size": 3184
+  },
+  {
+    "path": "src/cinematic_rewind_ui.hpp",
+    "sha256": "123911fdd114103916833080e9055067af8c1a40a043d83e893b8661e5fd94cf",
+    "size": 3540
+  },
+  {
+    "path": "src/cinematic_state.hpp",
+    "sha256": "ac784d6ca8af4ff4fa82cbb7fe0f3ee9ad26fd684a8ea4656268ef94b6f4f47a",
+    "size": 9143
+  },
+  {
+    "path": "src/cloth_pose_followers.hpp",
+    "sha256": "71f4f4e69820fcdcadd3df7e1a787d62da547467da33d2096fbac2993dd4bbe0",
+    "size": 3310
+  },
+  {
+    "path": "src/cloth_pose_mapping.generated.hpp",
+    "sha256": "016024ce3a53ce037535759726cc9b303bdddc571de7a794c46671caa0e444b5",
+    "size": 2753
+  },
+  {
+    "path": "src/cloth_pose_math.hpp",
+    "sha256": "0075b7028062294e7dce8b8c4a8ff3e08f1fef54b348e48764c150fd743dc4c4",
+    "size": 5470
+  },
+  {
+    "path": "src/cloth_pose_runtime.hpp",
+    "sha256": "2f1943bd1cbf5608b520113a2edc1245481592f4ced2d6f704d7352b4c2ef417",
+    "size": 41434
+  },
+  {
+    "path": "src/compact_interaction_camera.hpp",
+    "sha256": "cd5464488bdf00880dab5fc317a9d52e4dd50bf34ced8d00fd9f49ecd887e87a",
+    "size": 5542
+  },
+  {
+    "path": "src/compile_hdr_effect.cpp",
+    "sha256": "bfd51e9ebe68904bf59442924080b4fa1c60808e1b1171a5021960521da24df3",
+    "size": 2319
+  },
+  {
+    "path": "src/cutscene_follow_camera.hpp",
+    "sha256": "2d1b17f77b04c18ec96a3d982e7b3b885364e78a61b968cb1783051dc6556f72",
+    "size": 2557
+  },
+  {
+    "path": "src/diagnostic_history.hpp",
+    "sha256": "8c5eb72991bbcf75bb2b238c03b03713a185d8a485a6215d3c11e7d3e5138a4d",
+    "size": 6633
+  },
+  {
+    "path": "src/dlaa_host.hpp",
+    "sha256": "14df739777577da3b03aae9ce15fbbbef91d04803e12b908db4b6fcd8f279b1e",
+    "size": 12438
+  },
+  {
+    "path": "src/dlaa_refresh_hook.S",
+    "sha256": "35ed883bba48c2eac8f2ee253452e2c6a3ba90632242c0dfa6e060bf1eb79476",
+    "size": 1557
+  },
+  {
+    "path": "src/dlaa_refresh_offsets.h",
+    "sha256": "8f9bbbd05976cd18d8c0aef815173fd5afc34f56013f72f7c0dd7fb358bdd6f2",
+    "size": 436
+  },
+  {
+    "path": "src/dlaa_refresh_runtime.hpp",
+    "sha256": "e1f91ed9a96e7bc6d480d3c07dfcc36407c83d3c50fbbe08eacac98b198d4c83",
+    "size": 9566
+  },
+  {
+    "path": "src/dlaa_runtime.hpp",
+    "sha256": "572c4aa0e1f8efca4fb03bae006d38425291d15387d19d46eb6148d7e730a27f",
+    "size": 13044
+  },
+  {
+    "path": "src/dllmain.cpp",
+    "sha256": "592843921790a50a15df6cd5f0fc313a6b4a34a14fa14624ec79897e89495c15",
+    "size": 167882
+  },
+  {
+    "path": "src/dlss5_backend.hpp",
+    "sha256": "7b946f5af1df5c528bf5f2285d19c33df77a8256d5c10657fe7b92720bd3e639",
+    "size": 8861
+  },
+  {
+    "path": "src/dlss5_binary.hpp",
+    "sha256": "dd7a000e0c4f1287ac9ecddb348931529d19d5e670bb7e8bde9c3a9dfb16562c",
+    "size": 1578
+  },
+  {
+    "path": "src/dlss5_controls.hpp",
+    "sha256": "994d2340dde619cebe38e905585dcfe10debebcb5b2b66e1d5e2266142bd62a5",
+    "size": 6529
+  },
+  {
+    "path": "src/exploration_camera.hpp",
+    "sha256": "56010c916ef13110fc9a5493a07269926aa398717f0c99f490562b0e93507fd3",
+    "size": 7748
+  },
+  {
+    "path": "src/expression_pose_data.hpp",
+    "sha256": "5b52b62f389b7986a7e6eda73ab706d51e5d40dc38785b5d7c4a8cf8f628f1c1",
+    "size": 4847
+  },
+  {
+    "path": "src/expression_pose_layout.generated.hpp",
+    "sha256": "84ed21c2b13dc8f79fe9878c1907b970897c90226ac8e6a9ff8ea0ef38ed1fe9",
+    "size": 2237
+  },
+  {
+    "path": "src/expression_pose_library.generated.hpp",
+    "sha256": "39115ace745e461621873f9b7df383422295fb67ece759cc23036e3798bbff87",
+    "size": 6481587
+  },
+  {
+    "path": "src/expression_pose_runtime.hpp",
+    "sha256": "bacd78575d7d0d07af2f63e7e34c36cf074c1da9b9c92bb7757a8f5881198a00",
+    "size": 40670
+  },
+  {
+    "path": "src/expression_preview_catalog.generated.hpp",
+    "sha256": "cb310cc8ac5c6d92c7af0f65ad8a97b868fc86a81d31fbf5aec34c64cd9ae2ea",
+    "size": 17620
+  },
+  {
+    "path": "src/eye_gaze.hpp",
+    "sha256": "09290c4128d5619dd4a681973034f27e128ca2322ea34999b1fcbc74e3d29394",
+    "size": 18971
+  },
+  {
+    "path": "src/eye_gaze_math.hpp",
+    "sha256": "b9f9448db2c4931101a5762dfdd8c467a703306d996806c5575ca0cc6c6b54e2",
+    "size": 7674
+  },
+  {
+    "path": "src/free_camera_math.hpp",
+    "sha256": "5eb8cd402f517b00d2c6f43adcebb473b99abe638f8157eb289818ad6772cb3c",
+    "size": 4046
+  },
+  {
+    "path": "src/gear_controls.hpp",
+    "sha256": "0c04f36b91b2a2eeec66b8f1aadda64fbd30bb214b73d69ab5ba89595d4f14d8",
+    "size": 1118
+  },
+  {
+    "path": "src/hand_pose_presets.hpp",
+    "sha256": "d746ab9d2708748b506b6350b02d0ceeeb44ac5a2996fda1f09357a3f70e90aa",
+    "size": 2160
+  },
+  {
+    "path": "src/hand_pose_ui.hpp",
+    "sha256": "bb656e102fc4b4d662d5a707651cdfb71aa7f54bf486dadcbc0fedbb9ee9713e",
+    "size": 2742
+  },
+  {
+    "path": "src/hand_pose_workflow.hpp",
+    "sha256": "55ac80f74fd6167e5de86a7dafce3bc4c4bf1ae3d27687c2161cda5b75f5af4b",
+    "size": 5567
+  },
+  {
+    "path": "src/hdr_capture_diagnostic.hpp",
+    "sha256": "65913f6d96aa8642ec29dda3f31bc9edadde82550fd8cc6e1c73400623fe22e2",
+    "size": 4042
+  },
+  {
+    "path": "src/hdr_highlights.hpp",
+    "sha256": "5e454da1e5b72814fcbf336112f0997d35af26e7f201d3a71be90070878ac7e1",
+    "size": 12223
+  },
+  {
+    "path": "src/hip_volume_math.hpp",
+    "sha256": "9463f8b0b9fa9261945a9ea623294710e78c9ac5e50b91dc18a8a513663cd3ab",
+    "size": 8173
+  },
+  {
+    "path": "src/hip_volume_rig.generated.hpp",
+    "sha256": "232a2f9b1f33dea95c3a17ed0b8688a51d717a4ab2007cab7d7ec1a7918eeec7",
+    "size": 457160
+  },
+  {
+    "path": "src/hip_volume_rig.generated.json",
+    "sha256": "d46576c35ff851c1c87892b43dbf7c1105828b4508aef84ee7cb6a5e5e40d4ce",
+    "size": 2056
+  },
+  {
+    "path": "src/hip_volume_runtime.hpp",
+    "sha256": "532259dc1686c1db633d7dd080fe2b4c060cf2bbbe1119780e81c6fb58f2fe92",
+    "size": 5785
+  },
+  {
+    "path": "src/interaction_camera.hpp",
+    "sha256": "eb0d87d7a73fdcb3d9266ef50ff4f2813ea206cf7b97c5633f5ca81b5711a6fd",
+    "size": 15521
+  },
+  {
+    "path": "src/ledge_entry_camera.hpp",
+    "sha256": "bb39a0c856cd01670f8b5eb55a968f6312d3c8b78614d77e8b6cad28c51cbd27",
+    "size": 2602
+  },
+  {
+    "path": "src/lockpick_camera_profile.hpp",
+    "sha256": "8816d84503e6ced3e1d8951a12aca003124582a39ec48bfe23fdba702097c671",
+    "size": 4715
+  },
+  {
+    "path": "src/native_accessory_gpu_guard.generated.hpp",
+    "sha256": "b567b6a3b3dbb1324b36f9ef3f599cd7185fd4340c87df197f045f668586bce6",
+    "size": 11218
+  },
+  {
+    "path": "src/native_accessory_lock.hpp",
+    "sha256": "809c8b120361324daf3926e8eb27a24931c867590d3c37e5785d09aeceb92188",
+    "size": 34554
+  },
+  {
+    "path": "src/native_accessory_output.hpp",
+    "sha256": "6e186af7096ec88c7fa1134d8a9fcd5d37385bd7984335e261219242feca6097",
+    "size": 3069
+  },
+  {
+    "path": "src/native_accessory_submission.hpp",
+    "sha256": "028157a0f3ca55540c33d41406524613c18210a1873b1cd0ff846d9b441ea858",
+    "size": 4128
+  },
+  {
+    "path": "src/native_aiming_hud.hpp",
+    "sha256": "8a7b3d60a79ef76116bafe2458f12650f4325f3db97751580d4653c495eb47ff",
+    "size": 11207
+  },
+  {
+    "path": "src/native_body_capture.hpp",
+    "sha256": "872a6d00b33b99eae4440b469fa640c74d157f2eb125acafbcb4b64e0a68bb71",
+    "size": 4641
+  },
+  {
+    "path": "src/native_body_export_identity.hpp",
+    "sha256": "883886c4a2595525240f6165a1b38580ce02ec41ad6009967995b4556e669a26",
+    "size": 1187
+  },
+  {
+    "path": "src/native_body_source.generated.hpp",
+    "sha256": "683c2c24372b42141ab29a5c91e1c275a3ab02ecfe34d65f55630f2a717d28f2",
+    "size": 54612
+  },
+  {
+    "path": "src/native_camera_outfit.hpp",
+    "sha256": "7532a7ccda27bbf920ce61b24c4ef112e0cd10534a1893d7be13be469f664c93",
+    "size": 1808
+  },
+  {
+    "path": "src/native_camera_recenter.hpp",
+    "sha256": "325bbf3620e1057c8c8ce29495b9ee72b810a8a2dc2dbfa4a9200790baee9ff8",
+    "size": 3641
+  },
+  {
+    "path": "src/native_camera_recenter_hook.S",
+    "sha256": "6735f8b2d096f7cb963227808c339ea935f14c7491f99551210d26ae05183999",
+    "size": 2741
+  },
+  {
+    "path": "src/native_camera_recenter_offsets.h",
+    "sha256": "1f193e63951129be5591b5f300f4a43f3c91b14900500b8ee4eb615695c4b327",
+    "size": 471
+  },
+  {
+    "path": "src/native_character_refresh.hpp",
+    "sha256": "3b09fbcc685fe73f1a142a0492b65232838969d38140c94df4df6521959cfa87",
+    "size": 30721
+  },
+  {
+    "path": "src/native_character_refresh_layout.hpp",
+    "sha256": "63674f2aa8db02f158e30249ee3fe99a6da1d3b7e40821b5c650835345ffa992",
+    "size": 1868
+  },
+  {
+    "path": "src/native_cinematic_audio.hpp",
+    "sha256": "43c388f39f9efefb4201417849903ce896212448c80204b5bc0a89830ca061af",
+    "size": 21844
+  },
+  {
+    "path": "src/native_cinematic_links.hpp",
+    "sha256": "b9a1d784106e7931f4c0e9bbca2270fd2b5097f896c3cbdb233f1c11f5ce3b63",
+    "size": 5473
+  },
+  {
+    "path": "src/native_cinematic_plan.hpp",
+    "sha256": "13fd4f09c985da534fc621689018167086a7263413e4f6283a49c021e0ce3170",
+    "size": 5322
+  },
+  {
+    "path": "src/native_cinematic_receiver.hpp",
+    "sha256": "1cc83686015b5bec2baad3531a93bd0e72f9ee240e23894977b3a4261ae741c1",
+    "size": 7735
+  },
+  {
+    "path": "src/native_cinematic_rewind.hpp",
+    "sha256": "3c0cc34582f3a62bf789055f242a6be43d70ab4c75759b5a2b3fedc1aee98918",
+    "size": 18658
+  },
+  {
+    "path": "src/native_cinematic_scene.hpp",
+    "sha256": "d3f28aec13e14f758f59fbcaca5143b6ca4b83b6187ee02d1f36694c5e2c71db",
+    "size": 12561
+  },
+  {
+    "path": "src/native_cloth_inventory.hpp",
+    "sha256": "539e83931d1cc4d51b238ad1f26332d5a33aa3d78115a80c73634ca586f7af76",
+    "size": 5389
+  },
+  {
+    "path": "src/native_cloth_stepper.hpp",
+    "sha256": "393bbb7ff0539f3f95e4a5d217c8c38f3ab63528b183280288f9fcc4e6216324",
+    "size": 20630
+  },
+  {
+    "path": "src/native_cutscene_photo_key.hpp",
+    "sha256": "5e068e0ef59c4386d1fcb0753b65002dbb278acfbd7c54032700e64a77413c70",
+    "size": 14033
+  },
+  {
+    "path": "src/native_deferred_face.hpp",
+    "sha256": "42414209f1d1bc2692978e03838fcba4198cdf3270c3494076939902027de67e",
+    "size": 6859
+  },
+  {
+    "path": "src/native_expression_selector.hpp",
+    "sha256": "938617263b9ff29a46974000306d989c94c7c42a293563baf766faca58ed170b",
+    "size": 19537
+  },
+  {
+    "path": "src/native_face_capture.hpp",
+    "sha256": "a99e73e412844dadbf67700fca9921251e44dde68f0a66fffb8ef9b78df0d5fa",
+    "size": 13498
+  },
+  {
+    "path": "src/native_face_diagnostics.hpp",
+    "sha256": "a1a1d9376ac03da5386deb650852e5169d5fe42acefcea78252ca55200f1c0ef",
+    "size": 4453
+  },
+  {
+    "path": "src/native_face_export_identity.hpp",
+    "sha256": "55ae69fee351cba7d469d7eafa873af411b5cad4c9c60f727e4f9cfb017841f1",
+    "size": 2133
+  },
+  {
+    "path": "src/native_face_export_job.hpp",
+    "sha256": "b9e8aa85d83fc936b31ebfe588db280014ae5950674e9793adc540b7847879ab",
+    "size": 8061
+  },
+  {
+    "path": "src/native_face_material_capture.hpp",
+    "sha256": "e06c04a545518336b2a456b216f7092c9984dc5eaf11da8dfd244b255c254ec6",
+    "size": 1417
+  },
+  {
+    "path": "src/native_face_material_replay.hpp",
+    "sha256": "f7037653f37136ad96ce3dc47a8f475dfedb82fd6c2d23db4e3062112d8c579b",
+    "size": 3306
+  },
+  {
+    "path": "src/native_face_recipe.hpp",
+    "sha256": "439a586d3321c463f63f63ecc6e72cd438827d15c50cb7f72fdd4f6bc4967d66",
+    "size": 3159
+  },
+  {
+    "path": "src/native_face_render_guard.generated.hpp",
+    "sha256": "d9c58791172162819155c5d23c7eb8c6c70c5e11a9c58e83779319f8430a19b3",
+    "size": 8881
+  },
+  {
+    "path": "src/native_face_store.hpp",
+    "sha256": "2d45c6845a8ab0daf8db1604954092f55ba5ba40fb65972436542ead15703b22",
+    "size": 12437
+  },
+  {
+    "path": "src/native_face_thumbnail_guard.hpp",
+    "sha256": "b51b8dc0076fb321e99997a54bc831acea87f0073b84935e4080fc57f0c2b850",
+    "size": 1395
+  },
+  {
+    "path": "src/native_face_ui.hpp",
+    "sha256": "00f6aea8474139c53e5057e23d4bc71f3e73587f5c731140bd639d780bca9a59",
+    "size": 15551
+  },
+  {
+    "path": "src/native_focus_pause_patch.hpp",
+    "sha256": "98dadbeacdf889724c379249342f66f0f0208754a45e322c1bc3ecf95c5c142b",
+    "size": 2596
+  },
+  {
+    "path": "src/native_interaction_camera.hpp",
+    "sha256": "3b6ef01db960e2e8b8759e1cb5d155c5746849f998900d76dc3588989f91efdc",
+    "size": 22531
+  },
+  {
+    "path": "src/native_ledge_damp_hook.S",
+    "sha256": "b4e29ca1c5edccfe4b8f0cd6083588c14f4b047ae5e0078bfc2847ebfc6fea46",
+    "size": 675
+  },
+  {
+    "path": "src/native_ledge_follow.hpp",
+    "sha256": "21b12fcd6887024614d443072fe93854587dd1c40212072445445d0ae1009dcc",
+    "size": 5032
+  },
+  {
+    "path": "src/native_lockpick_camera.hpp",
+    "sha256": "319686a4d81081e1841772657774b8945baa3529c0a790b0369e6ca99ca70d4c",
+    "size": 40499
+  },
+  {
+    "path": "src/native_photo_callback.hpp",
+    "sha256": "f77aad59ea1e9641c189a3a6ce20795463290af303c87f229ee27bd96e1ae14b",
+    "size": 3860
+  },
+  {
+    "path": "src/native_photo_camera.hpp",
+    "sha256": "582002c646a6632f4b4b3df91e2e1ef3b0d4e0b2c24af80844cdc89863aadea0",
+    "size": 11237
+  },
+  {
+    "path": "src/native_photo_dof.hpp",
+    "sha256": "584cfb7c37ab55ece2e3d0311f88c82bd265adc0aeaedc92f8fe82516f011e83",
+    "size": 3642
+  },
+  {
+    "path": "src/native_photo_frames.hpp",
+    "sha256": "12e4bb78ec59339935c9fc222d64ebbeea79956a1b0653bf45c000889cfcc5a3",
+    "size": 4689
+  },
+  {
+    "path": "src/native_photo_freeze.hpp",
+    "sha256": "8b56dabd85a32619b932fa63f12efdc4293eccbc3cd2e42b3248de98cca3f149",
+    "size": 3389
+  },
+  {
+    "path": "src/native_photo_npc_visibility.hpp",
+    "sha256": "2cc2358f108721e7fb81133b81aea0b116155f17c442a5971467ff70a7d24a29",
+    "size": 4674
+  },
+  {
+    "path": "src/native_photo_options.hpp",
+    "sha256": "1310ecf91459d360ca67ac676155e77f56a24f7b7837bd09fe8716b9e09ca2fa",
+    "size": 13083
+  },
+  {
+    "path": "src/native_photo_options_guards.hpp",
+    "sha256": "3081d303f71820dd8935cc617d738703acf3a3b8b1804e0c3207716b9e54cc66",
+    "size": 2328
+  },
+  {
+    "path": "src/native_photo_projection.hpp",
+    "sha256": "b8e9a1bfaab21d8712adb2ab039b498354f5ab5d81f259bbf040061027ee9eb0",
+    "size": 5881
+  },
+  {
+    "path": "src/native_player_placement.hpp",
+    "sha256": "c8b5aa3a1106aa0c5fc8d0020d042a85760944ed4f1336501d99986ed95ef645",
+    "size": 20319
+  },
+  {
+    "path": "src/native_player_placement_layout.hpp",
+    "sha256": "8f7a94e77ebea99df6e2a29f1ed35b6a22a5af631cd6d1275505717ccca049d6",
+    "size": 1209
+  },
+  {
+    "path": "src/native_process_context.hpp",
+    "sha256": "7e9594142c0ae90c72fefebe30f34eca65e063837a42cdec45984fcf546bb3a9",
+    "size": 2525
+  },
+  {
+    "path": "src/native_shadow_range.generated.hpp",
+    "sha256": "9dca8fcf3d7c9caf42fc41d397cdf78037603933f4782dbe094813d59c8851ce",
+    "size": 2623
+  },
+  {
+    "path": "src/native_shadow_range.hpp",
+    "sha256": "725d2fde716bc3c35b83885764760a3475113ece6d30f0f3269bfa5a1434296b",
+    "size": 2855
+  },
+  {
+    "path": "src/native_shadow_resolution.hpp",
+    "sha256": "2df8d6dfb4537fc846833c274cd95064aa88073d3af2f66c7a3381663bccb072",
+    "size": 9289
+  },
+  {
+    "path": "src/native_shadow_resolution_hook.S",
+    "sha256": "29355953b9bd19b326c632f93fdb98935cc446b9024857b49ec4e422004f70e7",
+    "size": 5273
+  },
+  {
+    "path": "src/native_sun_runtime.hpp",
+    "sha256": "28907f75f970c1b39ad47bff054ebc0cf7647ee174b37ba25682516a4e009976",
+    "size": 14617
+  },
+  {
+    "path": "src/native_taa_hooks.S",
+    "sha256": "d2ff09174bfa28d02be1bf38f6cfdf7156a5b5239594fc6305422637d3f879f5",
+    "size": 2090
+  },
+  {
+    "path": "src/native_taa_offsets.h",
+    "sha256": "6edcd6fc515873a5074c6963f7e20a6e07c3d601c6e8e5c5e498f0cfab78738d",
+    "size": 705
+  },
+  {
+    "path": "src/native_taa_runtime.hpp",
+    "sha256": "55b711851ca003b329077c2d0800455b05b48deb028b6fd3ab58892d323dbf0b",
+    "size": 11209
+  },
+  {
+    "path": "src/native_ultrawide.hpp",
+    "sha256": "b820d1c8bc801567848ffc7e87040ff3b3d5069da3d98dc1f103e2478b770fde",
+    "size": 10512
+  },
+  {
+    "path": "src/pelvis_snapshot.hpp",
+    "sha256": "eb254d2c283a04f991279ecb44cc0672852c8bd272a744c19f21e507c3a9f284",
+    "size": 2876
+  },
+  {
+    "path": "src/performance_capture.hpp",
+    "sha256": "3cb25b1bb84e7bc0ec610072e88874b47a59d47b9f84093f90f3ab581389f621",
+    "size": 8539
+  },
+  {
+    "path": "src/photo_dof_policy.hpp",
+    "sha256": "26e0fea8d02a7c7d3cc5e7167db6dbd7319cb00a79b157f5a449867d0608d761",
+    "size": 1042
+  },
+  {
+    "path": "src/photo_exit_guard.hpp",
+    "sha256": "a569e6552d8115a0c6201ffdfa954de237a622f5df5e2f6454b2df99453caf72",
+    "size": 8627
+  },
+  {
+    "path": "src/photo_folder_dialog.hpp",
+    "sha256": "5fa823cdda2ed7e53eef19c59527d6d1171501e10cb2cb8344ba84d7501bd409",
+    "size": 4499
+  },
+  {
+    "path": "src/photo_folder_owner_hook.S",
+    "sha256": "8885d1c7b21ed6eb7f4d747a34400fb7ab5319bc63f71cb77ace3f317d26b492",
+    "size": 703
+  },
+  {
+    "path": "src/photo_frame_layout.hpp",
+    "sha256": "60e5733da3c4bcc9d2985b0143b5008053f3044ca2979182b374086a5fd78e2c",
+    "size": 4078
+  },
+  {
+    "path": "src/photo_options_ui.hpp",
+    "sha256": "d1dab3135cc23ec18f37bdc0b2aae4a78516457a850ab2c69dbbab356fc5732f",
+    "size": 5774
+  },
+  {
+    "path": "src/photo_playback_runtime.hpp",
+    "sha256": "52a8a7542e570d8939fe29c0334a4ad653841d00fc71ad3c9917606495199c55",
+    "size": 8727
+  },
+  {
+    "path": "src/photo_playback_state.hpp",
+    "sha256": "ff44e98a1eafcdef7b854a50d0dfddb616101cf2a74fe4f3a11c7893f8d6d3ce",
+    "size": 4622
+  },
+  {
+    "path": "src/photo_studio_layout.hpp",
+    "sha256": "0ad4c8453d134065e6495ba1cfe7c560738d428cf6fe710a9e0b9cd190546e28",
+    "size": 717
+  },
+  {
+    "path": "src/photo_studio_navigation_ui.hpp",
+    "sha256": "cddd948b53000c27b925bd6299b3c8a143926fe88f6249df2d9a7c10da4bb340",
+    "size": 3880
+  },
+  {
+    "path": "src/photo_studio_sections.hpp",
+    "sha256": "fff88ac00dba1f503f23360aae468efd0c8e9a7043683b331c502c78fbfc0b4d",
+    "size": 3384
+  },
+  {
+    "path": "src/photo_thumbnail.hpp",
+    "sha256": "3697d91dabf5bfafc3cd1c276cd43c77f0ab997e9eb1fcfd8e44b0ee9357aa4f",
+    "size": 9042
+  },
+  {
+    "path": "src/photo_thumbnail_runtime.hpp",
+    "sha256": "fd62eed3c58c1fb1e35ca33c391b8a62cec3c6e45e678b60ad7a592fdfb8d5d2",
+    "size": 2821
+  },
+  {
+    "path": "src/player_placement_policy.hpp",
+    "sha256": "b7eee7cd6ea38431346b647b32a4c407b616bc929d1287d15593dfc4659da3fa",
+    "size": 1225
+  },
+  {
+    "path": "src/pose_editor.hpp",
+    "sha256": "038ac599d959b48ec11f8008019500245e7f7c13eb8e20983bc58c14b52fc2a0",
+    "size": 62724
+  },
+  {
+    "path": "src/pose_editor_camera_input.hpp",
+    "sha256": "8c01949b0e1d02acd131c8e1001fe945db47493fe83111b49649a40b5fa0d5fc",
+    "size": 2457
+  },
+  {
+    "path": "src/pose_editor_marker_layout.hpp",
+    "sha256": "8a816ca0d1af51e4be9902c60e41011fa6191072882ce4107d41e413afe99fb2",
+    "size": 2255
+  },
+  {
+    "path": "src/pose_editor_popup_layout.hpp",
+    "sha256": "bec0f60dc29ecf18ec1ef9178d1b9ec59de75feda5da02b9e78f8bd01bff4259",
+    "size": 3441
+  },
+  {
+    "path": "src/pose_editor_rig.generated.hpp",
+    "sha256": "3233695021126946f5850f8c42fa2b6e9d3ff9c054f3c404454dc6db0c630662",
+    "size": 66901
+  },
+  {
+    "path": "src/pose_editor_rotation.hpp",
+    "sha256": "f8fe34be2a2e7f0f3812e6524bd513e0a2e8ac1ba3b0da4212f59b70ae20c912",
+    "size": 9786
+  },
+  {
+    "path": "src/pose_editor_store.hpp",
+    "sha256": "e29bc491c630a8d4469a7178b2fc3aadcc71fe6148b9e5caf64b67b6f436ccda",
+    "size": 15920
+  },
+  {
+    "path": "src/pose_editor_surface.generated.hpp",
+    "sha256": "db8e2e0fae44e17e66efe3f6ecdbfb65abae19dd7d7e2907e7ece133be48b634",
+    "size": 7252713
+  },
+  {
+    "path": "src/pose_editor_surface.generated.json",
+    "sha256": "e1b3ce6b66d3516026becb8a453e6fe538ad6b5ea9274953ccb2385602ef6e34",
+    "size": 2558
+  },
+  {
+    "path": "src/pose_editor_surface_types.hpp",
+    "sha256": "afadaad9229817e67fe7e1d3fa526585b08c3debbae0c50ec2a210155b631e1f",
+    "size": 746
+  },
+  {
+    "path": "src/pose_editor_surface_visibility.hpp",
+    "sha256": "62598d80322bfb1c8b73a83b70b1b424e42b1c0bb13d82c79c6543b78acd164a",
+    "size": 7908
+  },
+  {
+    "path": "src/pose_editor_ui.hpp",
+    "sha256": "1c26ffd2d1a385f11310232c8f3b424cdb10463bf1bd02bd72a73174a30180e9",
+    "size": 61538
+  },
+  {
+    "path": "src/pose_editor_undo_shortcut.hpp",
+    "sha256": "4eaad3dc43a26083d0849a4b23dfeac8c1b3952517d1250dd9e5b308608ede6c",
+    "size": 623
+  },
+  {
+    "path": "src/pose_history_record.hpp",
+    "sha256": "9271882931885c3fd2479e476eba35f03478c612b7fcf16856b2cd4a614c5cc4",
+    "size": 663
+  },
+  {
+    "path": "src/pose_library_bridge.hpp",
+    "sha256": "3cf6e6125415182c93bb4b86432a385773b933a73ff02c7fe1bffb0d7536a8d0",
+    "size": 8413
+  },
+  {
+    "path": "src/pose_preview.hpp",
+    "sha256": "c4d959c26b61adf81e926e29157aa9807636c8599904feb481a03d65162e775b",
+    "size": 5960
+  },
+  {
+    "path": "src/pose_preview_catalog.generated.hpp",
+    "sha256": "60ccbd247cf2b48c62869c455ab80b99f461e3beb8041ef2badbd5915f6da88b",
+    "size": 151616
+  },
+  {
+    "path": "src/pose_preview_color.hpp",
+    "sha256": "3c13219f471f3dd8f496e3d7234e472412045f47992d9f69ae35b191c8cb7f93",
+    "size": 2464
+  },
+  {
+    "path": "src/pose_preview_ui.hpp",
+    "sha256": "6f4a7e1aa4399cb84607e8d07645abc05e549d9bb668169b5afa9b8addf13df6",
+    "size": 5570
+  },
+  {
+    "path": "src/pose_thumbnail.hpp",
+    "sha256": "3dd77391f205090aa2f5de68d86db51082b8ea5865bb278fa84b162a6f9757d1",
+    "size": 1164
+  },
+  {
+    "path": "src/raw_mouse_input.cpp",
+    "sha256": "4d77f5bf20a15c055cdef6c6fad134ff2701463bfa6fcb07bd06277094786770",
+    "size": 13531
+  },
+  {
+    "path": "src/raw_mouse_input.hpp",
+    "sha256": "48713752d6e2e309ea3de5f27fc570f6d1a0c862f220c242f69a0a34ccdbbec4",
+    "size": 1519
+  },
+  {
+    "path": "src/render_scale.hpp",
+    "sha256": "c5cdaa656785560d4e3c92a2c058c7fac2a48d18f8a44f726863049be33a275e",
+    "size": 900
+  },
+  {
+    "path": "src/render_scale_settings.hpp",
+    "sha256": "8e98678e2b79f5e05f961e58814f9bd49efa1f8171314fb493524813f2679e2a",
+    "size": 859
+  },
+  {
+    "path": "src/reshade_camera_input.hpp",
+    "sha256": "2723eb8ee6e038e689c92b1eeaf711d8d51252112d6882a4c3dce3c58add06d4",
+    "size": 1134
+  },
+  {
+    "path": "src/reshade_imgui_abi.hpp",
+    "sha256": "ae93f28d56ee35480fb94235ed58162d8d173ce0c6bf9e7286300fedd1c68bc2",
+    "size": 1171
+  },
+  {
+    "path": "src/retained_breast_scale.hpp",
+    "sha256": "d6ca9410f43c85a6249a5bf216e605a30517b5959e2b892f56946f8d4c0ab7a6",
+    "size": 5608
+  },
+  {
+    "path": "src/shader_capture.hpp",
+    "sha256": "ae11f14d087c3c43c4fab45e6295b74691d2b7e4cd1d0417634d02a644a78dce",
+    "size": 10310
+  },
+  {
+    "path": "src/shaders/ChloeHDR.fx",
+    "sha256": "0637b88a71ac11b88e3d08415f78cbcf62e9fdbdbbcbd8271f0bb9db84de2885",
+    "size": 2925
+  },
+  {
+    "path": "src/shaders/U4SunShadowBlend.hlsl",
+    "sha256": "dad7f41ebcd489bfb81a24ce868e6fd111b2e0a7ca62d3a4769bafc82940d769",
+    "size": 7117
+  },
+  {
+    "path": "src/shadow_cascade_blend.generated.hpp",
+    "sha256": "9ff8a6d483ff71af76cd2b89ef1497d9d0fb68a336f231f897a42664f2213452",
+    "size": 89125
+  },
+  {
+    "path": "src/shadow_cascade_blend.hpp",
+    "sha256": "3715103a771d06b4881be5fea9c3633760bb11b89a98f7448ec8b47f8840a49a",
+    "size": 7587
+  },
+  {
+    "path": "src/shadow_telemetry.hpp",
+    "sha256": "dd3897b491ccc70017904832d249987b46d10dcd1a2588274773440cf27a6fcf",
+    "size": 3581
+  },
+  {
+    "path": "src/supported_game.hpp",
+    "sha256": "ab18541436792af360b4278a1875fdfda4e22043d8681a015745cfe969fba5d1",
+    "size": 3404
+  },
+  {
+    "path": "src/thumbnail_camera.hpp",
+    "sha256": "0c52b8c2bce856443eaa459934188b84ab470bb36004b1af5347a08d54520a3a",
+    "size": 7979
+  },
+  {
+    "path": "src/thumbnail_capture.hpp",
+    "sha256": "2122e50ed250812b31f49fcca80d928776ccf041fe302275fa8e5431526f9f70",
+    "size": 3730
+  },
+  {
+    "path": "src/tongue_controls.hpp",
+    "sha256": "80d400f24db63e63e4b3e89066f84638976a03a9826f870a07d83982ddbd0af3",
+    "size": 6369
+  },
+  {
+    "path": "src/tongue_preset.hpp",
+    "sha256": "2382af88badb54f98d771a93ceea5e51f531762491736502f8bddc11731f152f",
+    "size": 4753
+  },
+  {
+    "path": "src/tongue_rig.generated.hpp",
+    "sha256": "4ddb883694fd0462b0fa64820cd53b0854f61245b5e8183e65beb2f6b6d98f44",
+    "size": 1228
+  },
+  {
+    "path": "src/tongue_ui.hpp",
+    "sha256": "a0a55a8e70e30e4c3d255e29344638d10c6de1b31fa3ee6fa0ec3b6a5cc83bb4",
+    "size": 9172
+  },
+  {
+    "path": "src/ultrawide_policy.hpp",
+    "sha256": "fc4956c41d125aef30f9e7075704079fa28baf5e2303ac2608c4ee35399a5ec7",
+    "size": 1103
+  },
+  {
+    "path": "src/upscaler_configuration.hpp",
+    "sha256": "4f19a065eaa4add73183ece25791921c3f9c8ffc6dd486409a2fdeee3af76dfd",
+    "size": 6932
+  },
+  {
+    "path": "src/upscaler_policy.hpp",
+    "sha256": "5132971de9fde6a13027d8f6d8efd24f9b87cf6e5f749f5e961d787e85fc0bf9",
+    "size": 1055
+  },
+  {
+    "path": "src/waist_accessories.hpp",
+    "sha256": "156d04e2a3c5189510ad61d8f7faf0fb8e0988540488d890081df63150bcca3f",
+    "size": 908
+  },
+  {
+    "path": "tests/accessory_idle_tests.cpp",
+    "sha256": "7274c32376c445ba45028de801e218199e0caceda4d60ae2a649f30efb60e181",
+    "size": 9535
+  },
+  {
+    "path": "tests/accessory_pose_tests.cpp",
+    "sha256": "00b8dcb9c75d575dd00860e031cbb71769f60de3c4162ec0fe92d17f9bfd3a69",
+    "size": 2842
+  },
+  {
+    "path": "tests/action_camera_tests.cpp",
+    "sha256": "0e0d6594b8902c8b8abd0b6827654a1deb5d254b22f7ccf82cd6c6b592131172",
+    "size": 45592
+  },
+  {
+    "path": "tests/aiming_hud_install_tests.cpp",
+    "sha256": "b1b0c93340a77bfacd49c971d759150c8555a2e3a6fd3fe8119605e633c8c5c7",
+    "size": 6712
+  },
+  {
+    "path": "tests/aiming_hud_tests.cpp",
+    "sha256": "7d7d9f59a8d2c6c91eb7fd9787720c8f293d8fb39463090f5c84de615fed35a2",
+    "size": 4073
+  },
+  {
+    "path": "tests/body_gear_visibility_tests.cpp",
+    "sha256": "dc4b958f14ba96461ec913215a50f7eee6960b3207605d8a52c3c96363d763b1",
+    "size": 13576
+  },
+  {
+    "path": "tests/body_pose_runtime_tests.cpp",
+    "sha256": "94a3a5e19722ed8617c6883d0649c6641db7e5e9cd4547de4de08459c60c32d5",
+    "size": 69397
+  },
+  {
+    "path": "tests/camera_bookmark_session_tests.cpp",
+    "sha256": "ac0d6e7ef91eaf39b80eb8a175f1d443decbc16864d05617de6daca9cac7b7a3",
+    "size": 9007
+  },
+  {
+    "path": "tests/camera_bookmarks_tests.cpp",
+    "sha256": "9eb26c293184883b9206e39c8f8b851bd67a8b101aab2e713c1d463fe78f42f3",
+    "size": 15073
+  },
+  {
+    "path": "tests/camera_hook_install_tests.cpp",
+    "sha256": "5c40a071462d7cc3a36816a6f1acd9c5b76217cc457ad120b925526d20649b1b",
+    "size": 22440
+  },
+  {
+    "path": "tests/camera_recenter_fixture.S",
+    "sha256": "e65617c7dafbde46c3fdd6aece5512033cfea0cf600b3da1cfaceb5c190e34d4",
+    "size": 905
+  },
+  {
+    "path": "tests/camera_recenter_tests.cpp",
+    "sha256": "3f3fa8f1f34dd8d02baa586551dc327f2acfd57c191d47e16ba50c66d454136d",
+    "size": 5700
+  },
+  {
+    "path": "tests/camera_switch_tests.cpp",
+    "sha256": "cf6494bbc3db44dcc7bba2b576916b549be83bb790cbadffb7afd2a949d43e32",
+    "size": 9721
+  },
+  {
+    "path": "tests/character_transform.fixture.hpp",
+    "sha256": "8d9b20e9b29e606959f9b23a0c72941601dc61106d6e9e801e5965e7b6e60508",
+    "size": 20033
+  },
+  {
+    "path": "tests/chloe_model_detail_tests.cpp",
+    "sha256": "2ad1ae97079455cbba45c2ae3d12079eb9d8c38c30ffa626360d1e3ca62ba2cc",
+    "size": 8123
+  },
+  {
+    "path": "tests/cinematic_rewind_attachments_tests.cpp",
+    "sha256": "9a5abdc7d543dcf9f079fdbc2fa82880be7e5e4ab163e0efe189aa345aae984f",
+    "size": 11266
+  },
+  {
+    "path": "tests/cinematic_rewind_coordinator_tests.cpp",
+    "sha256": "db0b8937ac6f0dab6db0cc91a8b241325caae2538b5b6d1278d45a8a3d0c8162",
+    "size": 22930
+  },
+  {
+    "path": "tests/cinematic_rewind_input_tests.cpp",
+    "sha256": "26dd0b243b7cc0c5b7a19b897ebd28d4fd92eb6e1e94be8482b7414b3e1fc92e",
+    "size": 3500
+  },
+  {
+    "path": "tests/cinematic_state_readcheck.cpp",
+    "sha256": "e53920c06ebbc0058cc73b1fafe725232667faff4e3d24caed16c22bb00a4666",
+    "size": 4240
+  },
+  {
+    "path": "tests/cinematic_state_tests.cpp",
+    "sha256": "a80b3e9cbb63c4b0b84a0e5fb755442e8bb157dc75534f002d1817be9ec6402f",
+    "size": 5450
+  },
+  {
+    "path": "tests/cloth_pose_capture_tests.cpp",
+    "sha256": "83346ec75847606b2712b7f162daf73c97c88541e40520f945ab73d48232fc1a",
+    "size": 6461
+  },
+  {
+    "path": "tests/cloth_pose_followers_tests.cpp",
+    "sha256": "7722716e4854ad84a2ffd97ea9ba9e7bef94c6ab30730ed62c165564abc2535b",
+    "size": 15942
+  },
+  {
+    "path": "tests/cloth_pose_math_tests.cpp",
+    "sha256": "9db1d4c61c64c24d12f0bef61bdea5fd1051d5f775c0973573c2e673db34d8dc",
+    "size": 4010
+  },
+  {
+    "path": "tests/compact_interaction_fixture.hpp",
+    "sha256": "708a3cd4690d30de30aea65fa84ca07048f9a6997d078474f0880f45d098a01c",
+    "size": 4283
+  },
+  {
+    "path": "tests/consumer_publication_tests.cpp",
+    "sha256": "ca3e4bf8079b336bd38b9cd6020b6cd3e356cf72e4f9e11f8eec8ff8ac0e93ba",
+    "size": 12539
+  },
+  {
+    "path": "tests/cutscene_photo_key_tests.cpp",
+    "sha256": "5a17b82b5c6d47d17478a5d30e1f3d2b19def0b9fc8c3e74dfcc6dd6414970f9",
+    "size": 19964
+  },
+  {
+    "path": "tests/diagnostic_history_tests.cpp",
+    "sha256": "6db6db92e0bad787c380da0e6cb2f18cd971f0d1a2c7cfab6e02c783f3919e05",
+    "size": 3052
+  },
+  {
+    "path": "tests/dlaa_host_tests.cpp",
+    "sha256": "73ba3e9123a38f69944a44530217f724430b83e92af2fa22a5a2a1a45c88ed9f",
+    "size": 11321
+  },
+  {
+    "path": "tests/dlaa_refresh_fixture.S",
+    "sha256": "40af66131100de6825ec097b277dfce644a82f4832dc604e2804a728ce950719",
+    "size": 842
+  },
+  {
+    "path": "tests/dlaa_refresh_runtime_tests.cpp",
+    "sha256": "4e4be7262d1f6e3cca1077cfd2e5278a078fc805098cf62cf99b7e4c0eb55c41",
+    "size": 6044
+  },
+  {
+    "path": "tests/dlaa_runtime_tests.cpp",
+    "sha256": "6fba2e2751b9927280698b00dcf4ace56a23bae4fb67f60c9ac97a81851138c4",
+    "size": 6817
+  },
+  {
+    "path": "tests/dlss5_live_fixture.cpp",
+    "sha256": "8cf25662c26afada8403e35fc1c2f9e693e6f709b634e282a84e1df4298a7a1f",
+    "size": 4062
+  },
+  {
+    "path": "tests/exploration_camera_tests.cpp",
+    "sha256": "d0a888c88901f9540ca1f578f576016df2c4fa3f1cae7fd850c91fa9b6024798",
+    "size": 8009
+  },
+  {
+    "path": "tests/export_character_transform_fixture.py",
+    "sha256": "8484a51b52c8c5d712806085644bdef64b332c735b17c4fa061940ab8abb9e24",
+    "size": 3366
+  },
+  {
+    "path": "tests/export_compact_fixture.py",
+    "sha256": "b308a3be86d106044a6c47da08b533e6896b9dc8a15357cfd4d53496afcf4f61",
+    "size": 3032
+  },
+  {
+    "path": "tests/export_framing_reference.py",
+    "sha256": "91c4c3af0ae590ed956f5932dd759882607e384765d4f394e81aa1172f7bf32b",
+    "size": 4269
+  },
+  {
+    "path": "tests/export_hand_pose_fixture.cpp",
+    "sha256": "1225fef1d4493aa2326d56fa0f189548d99ec0f7b95127f36aba42c52319a5e6",
+    "size": 1150
+  },
+  {
+    "path": "tests/export_ledge_entry_fixture.py",
+    "sha256": "69a38af51ea0b4a8f20238d2435999d52eace865bdf2808c624ef67d8256d280",
+    "size": 2229
+  },
+  {
+    "path": "tests/export_phone_framing_fixture.py",
+    "sha256": "0a5b1e1734321b3f9724ed68b2b23c65f82163e5a6274a0551ea6464e45e68a9",
+    "size": 3945
+  },
+  {
+    "path": "tests/export_pickup_fixture.py",
+    "sha256": "1456e734b8962a0155f82201888d06ca2463056b5935085e92173641ebb022b0",
+    "size": 2550
+  },
+  {
+    "path": "tests/expression_pose_tests.cpp",
+    "sha256": "c48f567ed855fe2477eabb1b265b89ebc81318c980069a716011c92ef433b0cb",
+    "size": 39266
+  },
+  {
+    "path": "tests/eye_gaze_native_bind.hpp",
+    "sha256": "5002c47144528aef9fecc9cf2c176ce9486120e5f504ff6f7bcbd50961b7c142",
+    "size": 2592
+  },
+  {
+    "path": "tests/eye_gaze_tests.cpp",
+    "sha256": "3dbf681951b339043a6247d24a6d50302aa498f4c1ec7bdbae244f35ff4abc3d",
+    "size": 25365
+  },
+  {
+    "path": "tests/fixtures/native_body_pose_v2.generated.hpp",
+    "sha256": "863ffe3bccc2b9d87b3873e203558dc5b7423d2475d9891ebe4d175421a385bc",
+    "size": 3042079
+  },
+  {
+    "path": "tests/fixtures/native_body_pose_v2.provenance.json",
+    "sha256": "8a0e9eee0eda31df967d617d4ac25cd4b6f6c8cc744db002808ecff769935303",
+    "size": 340
+  },
+  {
+    "path": "tests/fixtures/pose_visibility_native.bin",
+    "sha256": "b4d3ccac58fb635ff7cc0b8c96c5ce4112ddef8eeb4464febc7b8062c9ffe0d1",
+    "size": 63503
+  },
+  {
+    "path": "tests/fixtures/pose_visibility_native.json",
+    "sha256": "1b424a1715131b3e0851dfd4258aa2efb9d317530126a6c1bf45c8b36dc35298",
+    "size": 472
+  },
+  {
+    "path": "tests/focus_test_window.py",
+    "sha256": "d8d77cf19a5cd7b56405b522c79b7abf933458be38a3c089240c83f488ab6c6d",
+    "size": 981
+  },
+  {
+    "path": "tests/framing_reference_fixture.hpp",
+    "sha256": "ada77e55eb519c361479505b8ba392b1dee920b6f13e349d103c45870de25aa7",
+    "size": 1428
+  },
+  {
+    "path": "tests/free_camera_math_tests.cpp",
+    "sha256": "bfe3cdefc802ba04f31646b4a7651c7a69eae4316407383f1d8b46171aa18275",
+    "size": 3952
+  },
+  {
+    "path": "tests/hand_pose_tests.cpp",
+    "sha256": "cb4a6f285c1a7d7120b0c52bcf8bbc36bf99238c2152da40d7dab549eb320b95",
+    "size": 7379
+  },
+  {
+    "path": "tests/hand_pose_workflow_tests.cpp",
+    "sha256": "f94cc97c90afe9cdd54634d8a8d03afc33115a94cf9638020455272eaf3e48a1",
+    "size": 5600
+  },
+  {
+    "path": "tests/hdr_effect_render_tests.cpp",
+    "sha256": "d7ab6bd29977a217b4742bf87de0e8fbd943080e2ccb39ac37e695e651b6ff1d",
+    "size": 7871
+  },
+  {
+    "path": "tests/idle_work_tests.cpp",
+    "sha256": "a066182632ce57163d683750bd7e3248f9c702ac9658c23b2a0b58572c3a006c",
+    "size": 3397
+  },
+  {
+    "path": "tests/interaction_camera_tests.cpp",
+    "sha256": "b4d56b41924943fbdb6d984cf79ac0c6a668752725667f552115ba1572a8a610",
+    "size": 55228
+  },
+  {
+    "path": "tests/interaction_curve_fixture.hpp",
+    "sha256": "32b7e16e6414a54bed01ea5058c678a23e8b10b7057acaec5a337e03fdcc3d17",
+    "size": 2941
+  },
+  {
+    "path": "tests/ledge_damp_hook_tests.cpp",
+    "sha256": "a3d35506647be3cebdab2454a8b184cedb66d2efc89519a3cf8674d20c08048a",
+    "size": 6779
+  },
+  {
+    "path": "tests/ledge_entry_fixture.hpp",
+    "sha256": "482c493ebeefabf6e02c72379b00aa00a3f477ab5f4b080eaec6362d6db38921",
+    "size": 187653
+  },
+  {
+    "path": "tests/native_accessory_lock_tests.cpp",
+    "sha256": "69009d53d45fd926c7ffa24208dd9be28d2f4b61c2a20df5a468d12e3fa0391a",
+    "size": 18367
+  },
+  {
+    "path": "tests/native_body_capture_tests.cpp",
+    "sha256": "ba9caa619a7a01939979efb2a21cb02aecbce4ad1ab8f30a3009a270722adbd1",
+    "size": 7942
+  },
+  {
+    "path": "tests/native_character_refresh_cohort_cases.hpp",
+    "sha256": "59113b08dabd8e4262ed50322ab1867c43ca347047306fde9838657778c9fe3f",
+    "size": 15820
+  },
+  {
+    "path": "tests/native_character_refresh_install_tests.cpp",
+    "sha256": "4c604395aaa7e1d45d391e39c070541d50b8138fae7d036b52191d24bda28a6f",
+    "size": 4361
+  },
+  {
+    "path": "tests/native_character_refresh_prefixes.hpp",
+    "sha256": "75df38de6c40dc356be718351d17fc9959329da1f39717b00a67ae500447ef49",
+    "size": 1663
+  },
+  {
+    "path": "tests/native_character_refresh_tests.cpp",
+    "sha256": "96df5205608296936d1a966eedc6300823f9a94ef3f2f2c34904dd72c7205c88",
+    "size": 15070
+  },
+  {
+    "path": "tests/native_cinematic_audio_hook_tests.cpp",
+    "sha256": "56ec70adef0ed9672057ca6c838d5a668cdce445c667f0d3e4f91a5079a6e668",
+    "size": 4530
+  },
+  {
+    "path": "tests/native_cinematic_audio_tests.cpp",
+    "sha256": "58b44fcdc6aed93be81c8f9fdb5d6b7d61acb792432dd96df74da24c7def3057",
+    "size": 20943
+  },
+  {
+    "path": "tests/native_cinematic_rewind_tests.cpp",
+    "sha256": "ad2d3e04af41bab920658fb6294799f333aa47321245b8a68f862ad066a1c751",
+    "size": 11980
+  },
+  {
+    "path": "tests/native_cinematic_scene_fixture.hpp",
+    "sha256": "1f506a99418eeca9c01979ea2cf0199bf611f060583c5af19fca2e3df9aef40c",
+    "size": 5718
+  },
+  {
+    "path": "tests/native_cinematic_scene_tests.cpp",
+    "sha256": "77df3ac4b61d7b8a0db1174fb4c62a54cd0ad66c439105a73866ae2badf523a1",
+    "size": 14974
+  },
+  {
+    "path": "tests/native_cloth_reset_fixture.py",
+    "sha256": "3788df1c7c43bb9d6dc652d99d74a71fe24d7af1375c2e4893b791ad9eb785d5",
+    "size": 7344
+  },
+  {
+    "path": "tests/native_cloth_seek_fixture.hpp",
+    "sha256": "6d6e43de5cec9d2fc378547522a208c07808af0e4c9c2ff3c4b2977630e3ae23",
+    "size": 6991
+  },
+  {
+    "path": "tests/native_cloth_seek_tests.cpp",
+    "sha256": "a8d5f5e10c929bce25f6678c1c71991d8b84c8e5305eaf29f7ae1cd8d012c530",
+    "size": 12435
+  },
+  {
+    "path": "tests/native_cloth_stepper_tests.cpp",
+    "sha256": "d7d5b0b3b40bdbb64458a71f1658ab361e8431d962726d9307196abadb0d7eb4",
+    "size": 13833
+  },
+  {
+    "path": "tests/native_expression_selector_tests.cpp",
+    "sha256": "1172a8121daf0a63401c4cf0e8222b7ae606732e19fbacab3691d14d8c600533",
+    "size": 19446
+  },
+  {
+    "path": "tests/native_face_capture_tests.cpp",
+    "sha256": "dc9116909dbe40fe088df02b14b0a2acd64550a0f93f8f4a64a1a833cd3f9072",
+    "size": 17316
+  },
+  {
+    "path": "tests/native_face_export_integration.cpp",
+    "sha256": "81efab5e8994dce02f410191033419a142bfa29738e5f2145e9ebfc0f5dae27e",
+    "size": 1823
+  },
+  {
+    "path": "tests/native_face_export_job_tests.cpp",
+    "sha256": "353cc7200f26696e54b67ac6a77c15915fc6ccd475683113a0638c120b12cd47",
+    "size": 7599
+  },
+  {
+    "path": "tests/native_face_replay_bounds_tests.cpp",
+    "sha256": "80056106b623f46a11ede8efcff402f414c8d68381b244e42158ad30f3336ce2",
+    "size": 5736
+  },
+  {
+    "path": "tests/native_focus_pause_tests.cpp",
+    "sha256": "4625407ea0ea900b8bbdb2c45ab09bcb2f4d161dcab7818b1aca37979c7b3d26",
+    "size": 2276
+  },
+  {
+    "path": "tests/native_photo_callback_tests.cpp",
+    "sha256": "d491341afb0e407a676f92e7fabc27393dd8045dd01a50a76af4ebcb99cb1ed0",
+    "size": 4590
+  },
+  {
+    "path": "tests/native_photo_camera_tests.cpp",
+    "sha256": "20af220db1cfd9f07026e5e3165c2fe11163fac553dff0c3d65ab94480d523ba",
+    "size": 8402
+  },
+  {
+    "path": "tests/native_photo_freeze_tests.cpp",
+    "sha256": "e4a120fa8ad23f750298613cc0a2251304a0f29732a4132742752630240d39c2",
+    "size": 4482
+  },
+  {
+    "path": "tests/native_photo_options_tests.cpp",
+    "sha256": "d71353cb8c0abd1194572d4d1a5fb9c710300b75d3ceb744d3814aab5023b95b",
+    "size": 10838
+  },
+  {
+    "path": "tests/native_photo_projection_tests.cpp",
+    "sha256": "b9aa42a3a49adc1bf83d928c2a944e332611424ae2950d09e5b24b6f1558b206",
+    "size": 1736
+  },
+  {
+    "path": "tests/native_photo_render_tests.cpp",
+    "sha256": "b3f236539f57483e1e85a13eb44ff0f7c4c6d5d8898590c6c0215bb53e8b7c9e",
+    "size": 8789
+  },
+  {
+    "path": "tests/native_player_placement_tests.cpp",
+    "sha256": "67ae58287b1731fafa1f9b224b27625931e624d04a010e0d372c84289da426fb",
+    "size": 12878
+  },
+  {
+    "path": "tests/native_sun_runtime_tests.cpp",
+    "sha256": "156387c49318872b2fc86ae0f5a4241903eadcc1cae9f59d90a2747141ec5801",
+    "size": 11431
+  },
+  {
+    "path": "tests/native_taa_hook_fixture.S",
+    "sha256": "75b3b5c84c8bb3d05279f271d481a0e96b0128012efa742949d7d2dfe0fb19dc",
+    "size": 754
+  },
+  {
+    "path": "tests/native_taa_runtime_tests.cpp",
+    "sha256": "37232f2b3949089022ce1879a86b7bb350ea3c3e132fdd9e9f5a2f7655ec0a23",
+    "size": 6630
+  },
+  {
+    "path": "tests/native_ultrawide_tests.cpp",
+    "sha256": "fc57b2e8b01615f4481569f26b7b9861b0cc51d8b7608529d3ee2aeb14db1004",
+    "size": 11324
+  },
+  {
+    "path": "tests/navigation-imgui-dependencies.json",
+    "sha256": "ed9c8a9cfdcccdf76683715be8c66e2c38163eb2cc2cedcf890806a1f0416392",
+    "size": 817
+  },
+  {
+    "path": "tests/performance_capture_tests.cpp",
+    "sha256": "cf16504f887c68a4d754a1994151d397298630c0722109122711a157e80dc973",
+    "size": 2279
+  },
+  {
+    "path": "tests/phone_framing_fixture.hpp",
+    "sha256": "3aec95f21504427485c1cc26adba719862bf660934dd475e572527e9bf274c06",
+    "size": 1372
+  },
+  {
+    "path": "tests/photo_exit_guard_tests.cpp",
+    "sha256": "b3e5785dc1ebeb4101b41ebfdd86295bfe65cbbbf841c7e71d2de8d543f4df34",
+    "size": 15857
+  },
+  {
+    "path": "tests/photo_folder_dialog_tests.cpp",
+    "sha256": "93611df6253381542db6e0423d2a0ef476e392e2d26c98c96aff8b08fb1c6d47",
+    "size": 3402
+  },
+  {
+    "path": "tests/photo_folder_fixture.S",
+    "sha256": "0a17db9ee01151f6e62a95823508d73b8c12ed33c5667a485487cb0e65546bea",
+    "size": 477
+  },
+  {
+    "path": "tests/photo_playback_runtime_tests.cpp",
+    "sha256": "be4d6c985a9195b8d083cea6794c01713392ca3bfa9e6aa469a4129e24fead9e",
+    "size": 8014
+  },
+  {
+    "path": "tests/photo_playback_state_tests.cpp",
+    "sha256": "69e97fed07edacc4dc67be6301b1005c8bf0823077e7fec491f7a7647edc246d",
+    "size": 3204
+  },
+  {
+    "path": "tests/photo_studio_layout_fixture.cpp",
+    "sha256": "2882d4893712ab504e44caca3825e8fc238f819e7e42a8be2db387a5caaa71fa",
+    "size": 3315
+  },
+  {
+    "path": "tests/photo_studio_navigation_abi_fixture.cpp",
+    "sha256": "7b443092a942a3b63a99012b2bd520d78fa780ac6192fe18e235307448be304a",
+    "size": 1614
+  },
+  {
+    "path": "tests/photo_studio_navigation_tests.cpp",
+    "sha256": "5afd23e7120cf0c7c684eae7810c9dce3aeaf660775007a6325a3000158343a5",
+    "size": 7542
+  },
+  {
+    "path": "tests/photo_thumbnail_runtime_tests.cpp",
+    "sha256": "650b3d4cc2a1916ac5f270b4300e2cbc0d35cbbdafe170376e298e234ba6f02b",
+    "size": 3806
+  },
+  {
+    "path": "tests/photo_thumbnail_tests.cpp",
+    "sha256": "fe764ab1212fa4d5d24b0db6c32d916faf1c85c5ccc683fa0efd371c3a6c120b",
+    "size": 8590
+  },
+  {
+    "path": "tests/pickup_state_fixture.hpp",
+    "sha256": "9c18ee689f55b47daef08aee3a6a7e650310c14c36a14e5a8f9555ba3965fe67",
+    "size": 5503
+  },
+  {
+    "path": "tests/pose_editor_camera_input_tests.cpp",
+    "sha256": "8b557fc0c5eb038d6cc233cce13e460468807453981864ee32c07028935bf684",
+    "size": 2531
+  },
+  {
+    "path": "tests/pose_editor_rotation.fixture.hpp",
+    "sha256": "0d1766e991ebebce54ba85d3d3952d31cc55db9e786fecd5ac77abfae43ad09b",
+    "size": 22313
+  },
+  {
+    "path": "tests/pose_editor_snapshot_benchmark.cpp",
+    "sha256": "284d3d44157c4b5e182456b6597c53ee17190a97718415620b5c3d07a684661e",
+    "size": 1207
+  },
+  {
+    "path": "tests/pose_editor_store_tests.cpp",
+    "sha256": "2f9f64679f5bac70e79668a7c89939df4e768fe9c64027b3a06b49171be6202a",
+    "size": 13339
+  },
+  {
+    "path": "tests/pose_editor_tests.cpp",
+    "sha256": "2f7da312354df04754d1bcd06919ef0f985e244da774c75517e71c7b044b8f41",
+    "size": 64469
+  },
+  {
+    "path": "tests/pose_editor_visibility_tests.cpp",
+    "sha256": "6170df83f5a82f29c253d6b37a15398fa66950cdf76ce856826bdb8d0784b85a",
+    "size": 5442
+  },
+  {
+    "path": "tests/pose_library_bridge_fixture.cpp",
+    "sha256": "4233792f7dadb57ea2e65943a260e95667c46b7462df6c9e0b9f9771b9d8577d",
+    "size": 1833
+  },
+  {
+    "path": "tests/pose_preview_hdr_tests.cpp",
+    "sha256": "72f1480b9f23b7369c785ebb7c4054e55b0ef3eb2e29baeefcfbfe3f9a0c3fe4",
+    "size": 6843
+  },
+  {
+    "path": "tests/pose_preview_tests.cpp",
+    "sha256": "b791cbd6c649ddb5928aba3f34c6d59ca00e331fb46e30378620ccb07d234bd0",
+    "size": 4497
+  },
+  {
+    "path": "tests/prepare_native_cloth_hook_fixture.py",
+    "sha256": "57084f52f0bad64e95d3e4cec7eb14a388748ca30aa085bcca5aa158c2df69eb",
+    "size": 1646
+  },
+  {
+    "path": "tests/prepare_pose_visibility_fixture.py",
+    "sha256": "77a4d58e5a19fe231d4664dbf9ddd3228a0eafbbc61c8f30979e83fa8738b38b",
+    "size": 4180
+  },
+  {
+    "path": "tests/prepare_shadow_shader_fixtures.py",
+    "sha256": "fef5502301ee70fc6f76e7f9f79f7b9e1f9fb4ca620386321833d49800dadf35",
+    "size": 3523
+  },
+  {
+    "path": "tests/raw_mouse_input_tests.cpp",
+    "sha256": "9aeb9f505776c5d29f6f00ce4b5192b00f4034278f3d12b5d124ac5166d28fef",
+    "size": 15434
+  },
+  {
+    "path": "tests/release_runtime_host.cpp",
+    "sha256": "63fc257b79b1d691d3868c97c33e6dcc0b0b21e1c163492df98c4d51f1364597",
+    "size": 7156
+  },
+  {
+    "path": "tests/render_scale_settings_tests.cpp",
+    "sha256": "ef5d4e1ad7a13751e2a6c53f29740fa1c3174e44dc0fd55a0ced9c566ac34e7b",
+    "size": 2900
+  },
+  {
+    "path": "tests/reshade_imgui_abi_tests.cpp",
+    "sha256": "0a41b7c6550a5ae882b6b5b55583d83e02c0928abe8e045dadeb2d91c67b91dd",
+    "size": 2123
+  },
+  {
+    "path": "tests/reshade_imgui_msvc_fixture.cpp",
+    "sha256": "9bc775af37361582e527911364be31fc722a96e82e8927d3a1f94c169e1ce032",
+    "size": 979
+  },
+  {
+    "path": "tests/resize_round_trip.py",
+    "sha256": "c4b431af02c99a7f55c9b8de6ab2c4f02393efb948080da37b6ed2ccd505673d",
+    "size": 4785
+  },
+  {
+    "path": "tests/retained_breast_scale_tests.cpp",
+    "sha256": "61102bb5c66a836af3f1651bcb84666daa9b0991e89d07160ca1885f2fda0afd",
+    "size": 4947
+  },
+  {
+    "path": "tests/run_accessory_idle_tests.ps1",
+    "sha256": "25a2cb894b014e42bad393f78c8020b1ab39c20eaab8f1a14e587599ec878df0",
+    "size": 670
+  },
+  {
+    "path": "tests/run_action_camera_tests.ps1",
+    "sha256": "10b572de6bb78acbfd462cd8ba40bc68c9a32baaaf4eb2707d6a9fc249aa2e8e",
+    "size": 1418
+  },
+  {
+    "path": "tests/run_aiming_hud_tests.ps1",
+    "sha256": "efe0efa9a8ca36e58d6f091cf3689671e8affc03d3c15c0a9d45a4cb51575f23",
+    "size": 1502
+  },
+  {
+    "path": "tests/run_body_gear_visibility_tests.ps1",
+    "sha256": "e92427e3c17526a6249a6a0d741c78bd42d8aced5501d8dd34ae3b285394ab7e",
+    "size": 775
+  },
+  {
+    "path": "tests/run_body_pose_tests.ps1",
+    "sha256": "3a425a6d19b99f34574dfa1b0473b9ca851703a1aa43f2048ce181b34b2b5dc5",
+    "size": 1908
+  },
+  {
+    "path": "tests/run_camera_bookmark_session_tests.ps1",
+    "sha256": "e56b8beaf3c3fa94de7da2a73b2940539c4996a88e3474962d98452810d45548",
+    "size": 501
+  },
+  {
+    "path": "tests/run_camera_bookmarks_tests.ps1",
+    "sha256": "b55e933b0027c23dfea298477f64abe3dcb45bfb055c4a11ed19fc17c70102d6",
+    "size": 737
+  },
+  {
+    "path": "tests/run_camera_hook_install_tests.ps1",
+    "sha256": "b19510e013e125ec145ff9e4a5fb7533bf23fa7c788154317be19c3d912885c0",
+    "size": 257
+  },
+  {
+    "path": "tests/run_camera_regression_proofs.py",
+    "sha256": "a4fd536a345fe720e737dc68fa7a50ac42439c99fb1fd80af324f5116c74c25d",
+    "size": 7143
+  },
+  {
+    "path": "tests/run_camera_switch_tests.ps1",
+    "sha256": "de7027c899cbe9f3e23ac3cae22c55f382d44510fe6a747e279901a27c6ae2bb",
+    "size": 912
+  },
+  {
+    "path": "tests/run_chloe_model_detail_tests.ps1",
+    "sha256": "92ddb568338cb560aff8c41ea2f0f5a9ee1999e04dcab1bf1cf750367e316ba6",
+    "size": 1083
+  },
+  {
+    "path": "tests/run_cinematic_rewind_attachments_tests.ps1",
+    "sha256": "84c0b8147aab8ab4ff74daecae8dd033abe6d50f839db38bfb94d7fca4afba94",
+    "size": 929
+  },
+  {
+    "path": "tests/run_cinematic_rewind_coordinator_tests.ps1",
+    "sha256": "dfcd3b860169a33e3fbd899ab10f3671c63f294d1d54ba7229e752f46891177f",
+    "size": 1245
+  },
+  {
+    "path": "tests/run_cinematic_rewind_input_tests.ps1",
+    "sha256": "76425d8a864c580e08c4d608908f72ee04dc0d8657d5b0b0e19dc97cc069a822",
+    "size": 478
+  },
+  {
+    "path": "tests/run_cloth_pose_tests.ps1",
+    "sha256": "de3442b64e7a4ec89188e9ed443ccf1cb17bcc6e1ce9321d21d814f48f5fbabd",
+    "size": 2883
+  },
+  {
+    "path": "tests/run_consumer_publication_tests.ps1",
+    "sha256": "3f06ee96dbc33931d035bf2ae9affc89ef7a50f812f98baecf8741e11ec2251f",
+    "size": 1130
+  },
+  {
+    "path": "tests/run_cutscene_photo_key_tests.ps1",
+    "sha256": "1ef9b923f850bcab8ba4fe8e264b9e6513026a1f26974c9da138e2ca79a0aee6",
+    "size": 689
+  },
+  {
+    "path": "tests/run_diagnostic_history_tests.ps1",
+    "sha256": "87bf652faecc4e60745becf9b3ee0210351e6b9325100360bc93eec34dfae002",
+    "size": 768
+  },
+  {
+    "path": "tests/run_dlaa_tests.ps1",
+    "sha256": "0dae8893904e234385bece1f93bb6043147cbc777f480553de143582fa135081",
+    "size": 3139
+  },
+  {
+    "path": "tests/run_dlss5_controls_tests.ps1",
+    "sha256": "008181841f6697246ddcbfaa588744e6cbd4f151af7e9159bff3c68f0b3da895",
+    "size": 2041
+  },
+  {
+    "path": "tests/run_expression_pose_tests.ps1",
+    "sha256": "b80492597f004665fa0c4139f9f57725133f9b59494471218b329b52975d2517",
+    "size": 758
+  },
+  {
+    "path": "tests/run_eye_gaze_tests.ps1",
+    "sha256": "6ca6a30a5763da240dc9a8b6a1c10df650fa78d6f3a2403104187b36640e2e7b",
+    "size": 989
+  },
+  {
+    "path": "tests/run_hand_pose_tests.ps1",
+    "sha256": "d2ba13f2698ee5b8f48d91e8d0e4454b16e48538fa8e80015b1bdf57310fe141",
+    "size": 888
+  },
+  {
+    "path": "tests/run_hdr_effect_render_tests.ps1",
+    "sha256": "90414f1f90a41fdd77529121966b89f96fc3bc1022d574c0c5421d62bf5d2090",
+    "size": 899
+  },
+  {
+    "path": "tests/run_interaction_camera_tests.ps1",
+    "sha256": "6fa951d2affe3bde33b00c41dc476f94ddd783a6f94fcd7ec879d9f6428305cb",
+    "size": 1857
+  },
+  {
+    "path": "tests/run_ledge_damp_hook_tests.ps1",
+    "sha256": "01cc36a58541220f3b4643bf4b230b426c9a93a7fa8ddfdc788bab8d5d7cb1e5",
+    "size": 983
+  },
+  {
+    "path": "tests/run_native_body_capture_tests.ps1",
+    "sha256": "a678064ce94e78a46917866b3b5048bc85e1552b13ec19db0f3719b1ddf226a9",
+    "size": 952
+  },
+  {
+    "path": "tests/run_native_cinematic_audio_tests.ps1",
+    "sha256": "3924491f7d2a653fc4d4709b24231ffb646042d667ecb10df15ba84c5799c112",
+    "size": 1474
+  },
+  {
+    "path": "tests/run_native_cinematic_rewind_tests.ps1",
+    "sha256": "f4f001f1a98535c9167e6fd5cdda9b9f26e5af2a115d5f8b076ffee1c2e4cf16",
+    "size": 1817
+  },
+  {
+    "path": "tests/run_native_cinematic_scene_tests.ps1",
+    "sha256": "9ee8381d81d359e9a38fd5ebdeb02304425d87861aeaa2b844e0dfd650363480",
+    "size": 1097
+  },
+  {
+    "path": "tests/run_native_expression_selector_tests.ps1",
+    "sha256": "4aaf662ec7b46119818fc4f40abd969d226fa6e204bc2151ab68a12d7b35c731",
+    "size": 1737
+  },
+  {
+    "path": "tests/run_native_face_export_integration.ps1",
+    "sha256": "a3f286eefb76d2c356f52f09722faed6d3e3ac8cff5694b3885412cea0cdbea2",
+    "size": 843
+  },
+  {
+    "path": "tests/run_native_face_export_job_tests.ps1",
+    "sha256": "6f6ac10a258640720d0e97a4536fa01afe060f58fb14e5e0c7aa50d7b1ee0732",
+    "size": 600
+  },
+  {
+    "path": "tests/run_native_face_tests.ps1",
+    "sha256": "7b47eff3566db32d57b02bdbc49421d76227c02eccbb47f28113e7ac9f99c2fb",
+    "size": 1188
+  },
+  {
+    "path": "tests/run_native_focus_pause_tests.ps1",
+    "sha256": "06a57691ba82129efee1584f7b7710a32c78c30bef06841f84c418a4e484cfea",
+    "size": 1251
+  },
+  {
+    "path": "tests/run_native_photo_camera_tests.ps1",
+    "sha256": "c5bea98f095899e702b230f81c78a1463cb1e3bc0dbc7e64d2ec6515dd2f7eb6",
+    "size": 1301
+  },
+  {
+    "path": "tests/run_native_photo_freeze_tests.ps1",
+    "sha256": "9ecfa896f5d67d175efde23660e76ce0fc3a50fc04c433c5f1962f5916344f25",
+    "size": 467
+  },
+  {
+    "path": "tests/run_native_photo_projection_tests.ps1",
+    "sha256": "2c17bdbedfe5db2e3a27ff6ff7d739bc02b868da0505f17e57a9dfc1a275203e",
+    "size": 1246
+  },
+  {
+    "path": "tests/run_native_sun_tests.ps1",
+    "sha256": "37da884f570a0a5f1d72d130f14f2fb292c3c26afe3e93c0a0abdfcdcc31b065",
+    "size": 1217
+  },
+  {
+    "path": "tests/run_native_taa_tests.ps1",
+    "sha256": "6640f22f8926e2183d570b6c079c7abbdf7479de3acd31b5ff51f281a6016762",
+    "size": 1067
+  },
+  {
+    "path": "tests/run_performance_capture_tests.ps1",
+    "sha256": "a7a9ab40236e4cc773fce15e729e0c1c921d048b68d8b676c0fcb54d173c40b5",
+    "size": 485
+  },
+  {
+    "path": "tests/run_photo_options_tests.ps1",
+    "sha256": "2809137f2be575688c5e9d47ee94a955bc2ba240dee0b720a913ba01a644c6b0",
+    "size": 1347
+  },
+  {
+    "path": "tests/run_photo_playback_runtime_tests.ps1",
+    "sha256": "94ca1b25da6172902bbb44322ffdf3fb71b94c78b0cd4b6be68734f1b8d0394e",
+    "size": 576
+  },
+  {
+    "path": "tests/run_photo_studio_navigation_tests.py",
+    "sha256": "834a14ef674de3875b512b25865dde899c399a8228e31addcc64c7d9e0e04993",
+    "size": 2198
+  },
+  {
+    "path": "tests/run_photo_thumbnail_tests.ps1",
+    "sha256": "a94d3cacc88afe638cafd06b499753d7d1d5f9f5689242ac4f92b5676197e030",
+    "size": 2123
+  },
+  {
+    "path": "tests/run_player_placement_tests.ps1",
+    "sha256": "183489887664fc0eaa59cc2cec3d6ef06ced9d76473c44aedf7ba790bd586f94",
+    "size": 2930
+  },
+  {
+    "path": "tests/run_pose_editor_store_tests.ps1",
+    "sha256": "f2f5083f41dbc555e92bf9d895ad5461f7e344f9a795929b9f66d193b6f1c569",
+    "size": 547
+  },
+  {
+    "path": "tests/run_pose_editor_tests.ps1",
+    "sha256": "50f83bd17bf3f5b20b3eb2a4d50921cf37d3619d7c28e3e830db232447d83a09",
+    "size": 1963
+  },
+  {
+    "path": "tests/run_pose_library_bridge_tests.ps1",
+    "sha256": "75631451ac887d60ac31445a1e4d5743a3a8671ec896e604207a9681fd92121d",
+    "size": 794
+  },
+  {
+    "path": "tests/run_pose_preview_tests.ps1",
+    "sha256": "a4ca20eb213738b1aa531525c7c6cf8cbe6221e1820749d1072400218ec65f3c",
+    "size": 1804
+  },
+  {
+    "path": "tests/run_raw_mouse_tests.ps1",
+    "sha256": "c295dec882121440695ae14df891422968956ad484bb4f1a243558d0018e353a",
+    "size": 864
+  },
+  {
+    "path": "tests/run_reshade_imgui_abi_tests.ps1",
+    "sha256": "0c8ca42fad2d68b6d0aebf9c20e3a207b3c825b29023d360bea2a3dfc78ea976",
+    "size": 2212
+  },
+  {
+    "path": "tests/run_retained_breast_scale_tests.ps1",
+    "sha256": "2b6beec18c2da88bda98171c45bc732e91081e3fef32b6096dd7efe959f986de",
+    "size": 511
+  },
+  {
+    "path": "tests/run_shader_capture_tests.ps1",
+    "sha256": "b1c5f447dd64f8a8afd463c099adc149b4618664a1f3d7450901e601ba274fc0",
+    "size": 557
+  },
+  {
+    "path": "tests/run_shadow_cascade_tests.ps1",
+    "sha256": "8eb614f48ebbcc78997cb52a7d2c3dc1f9b006f6e656a1dd1182b725fce83b55",
+    "size": 1221
+  },
+  {
+    "path": "tests/run_shadow_resolution_tests.ps1",
+    "sha256": "3a00aea1bd9410bd0080488d67cf86624cfd6a4a61471facb2e8fabb5b5a33d7",
+    "size": 1805
+  },
+  {
+    "path": "tests/run_tongue_controls_tests.ps1",
+    "sha256": "18123ca1b971aeeccc3053b5b8df5e359800c982020175c34f00279b349fea88",
+    "size": 1224
+  },
+  {
+    "path": "tests/run_ultrawide_tests.ps1",
+    "sha256": "d9f97e12f000c76ecc908155b643e4dc4efba4616b37302de8f1fd8b88c894d1",
+    "size": 737
+  },
+  {
+    "path": "tests/shader_capture_tests.cpp",
+    "sha256": "b79053587038203b7dee8740dabb7524864375e2121ef1aa3cd35f9b83dc7248",
+    "size": 1747
+  },
+  {
+    "path": "tests/shadow_cascade_gpu_tests.cpp",
+    "sha256": "1d4b8f2d865c6ebd1a4b134a3d1fabae3da2bb5126828fddde217c5109b8fc87",
+    "size": 16116
+  },
+  {
+    "path": "tests/shadow_cascade_live_fixture.cpp",
+    "sha256": "2047de6ccc7ed84a9f59e8651d354f9971f701c1eea7fb9d713256210a3a5f20",
+    "size": 1522
+  },
+  {
+    "path": "tests/shadow_cascade_reshade_host.cpp",
+    "sha256": "9de236b971658316758d0a756fc002b67a08ac25689e92d8155dc3f4d458eec5",
+    "size": 4221
+  },
+  {
+    "path": "tests/shadow_range_constants.generated.hpp",
+    "sha256": "0464cfb33bfb8b0a333dee7d5fa8061f21ebfab67a4544746d375899c1cc5d26",
+    "size": 747
+  },
+  {
+    "path": "tests/shadow_range_tests.cpp",
+    "sha256": "e160749d0fcfc73cc62486bbb6a240b6fb5333b3595f06bf0ab86e8af09118d6",
+    "size": 4028
+  },
+  {
+    "path": "tests/shadow_resolution_fixture.S",
+    "sha256": "f427e0fd6a31452a14d6c7fc6f70e5f2ae4694e6a87b6c646fdbdb4c26fedc31",
+    "size": 3091
+  },
+  {
+    "path": "tests/shadow_resolution_tests.cpp",
+    "sha256": "e5ace8f16dcbd06cd6ea0ffdee6157cb6e10b962182343be5032cd413809c586",
+    "size": 12426
+  },
+  {
+    "path": "tests/test_body_pose_native_copy.py",
+    "sha256": "e244a410861f9a212920bc49cd6a5e379374429f2ca3e9afb6f7425db50e769f",
+    "size": 7771
+  },
+  {
+    "path": "tests/test_camera_hook_install.py",
+    "sha256": "9bf15514daa296dc962f78d2c4b49c783487a3c4940532fa02ca8b11ecaf526b",
+    "size": 4231
+  },
+  {
+    "path": "tests/test_capture_photo_hang.ps1",
+    "sha256": "71cfadb65b9a5d2905bedc3e588f7d9573017df108fa54772aab9dcaa34d10d4",
+    "size": 18697
+  },
+  {
+    "path": "tests/test_cloth_native_transform.py",
+    "sha256": "cecc87e7d70932ff7c75402360af27c3772cb2ebef9d218d2e82a75c61622e7e",
+    "size": 4309
+  },
+  {
+    "path": "tests/test_expression_layout.py",
+    "sha256": "a92e65cdedbcec5e8d3c1f6d61201834bcba670daa6b9d6ab2c1f152de27ee2a",
+    "size": 800
+  },
+  {
+    "path": "tests/test_eye_gaze_native_hierarchy.py",
+    "sha256": "419163b391ab8525b4c52fdce27038604631bb7b679d4958eccd2d561331ccac",
+    "size": 12287
+  },
+  {
+    "path": "tests/test_native_cloth_inventory.py",
+    "sha256": "537d132fa28fe9bb3afa994b7acc723ca06907adf1f30fe8bd2aa874d56edf7c",
+    "size": 6381
+  },
+  {
+    "path": "tests/test_native_expression_selector.py",
+    "sha256": "0b259a1a92858681ef2d04389da08d9e8742453ad05e7b9ad8634dcfbfb709e1",
+    "size": 8210
+  },
+  {
+    "path": "tests/test_native_face_replay_bounds.py",
+    "sha256": "48cfd15006db3cb907d30164e8882fed98ef0aee9203ea2ae93065c4612dedc1",
+    "size": 2309
+  },
+  {
+    "path": "tests/test_native_focus_pause.py",
+    "sha256": "287b3cb411a47275eafbdb8a2c009aad3e49e36c8d782c577f9a29cc3116eeac",
+    "size": 6520
+  },
+  {
+    "path": "tests/test_native_photo_camera.py",
+    "sha256": "94352d45c13bb0fae13a94b1555d0eb2180eaff05fe8bfa235058a0cf40e77f3",
+    "size": 5859
+  },
+  {
+    "path": "tests/test_native_player_frozen_jobs.py",
+    "sha256": "a93a92e1e58c1e711ef3e8f3f8823e7f5d86d1e7bcc407ccb3f592d5afb075e2",
+    "size": 12278
+  },
+  {
+    "path": "tests/test_native_player_movement.py",
+    "sha256": "887e3df6b1727cefedb9aba4529b1c5cd42b8604ca8268b74d4d2936304ed53d",
+    "size": 16435
+  },
+  {
+    "path": "tests/test_native_player_placement.py",
+    "sha256": "053fa896452473fa886488eb0436f8d1156261e652e41f9bc0d1f9b7e107355a",
+    "size": 6909
+  },
+  {
+    "path": "tests/test_native_player_preflight.py",
+    "sha256": "8134165562f4eb01cceaeb742ed039cbf42b56bcaecf60e738231727f24ecb46",
+    "size": 9625
+  },
+  {
+    "path": "tests/test_native_sun.py",
+    "sha256": "e397ff165ea6f8046b5af7e405dd4233551cf89069eba34888600ffaed951a33",
+    "size": 11703
+  },
+  {
+    "path": "tests/test_native_taa_adapter.py",
+    "sha256": "2d8d4c6cbb106611f3140f8a0b4823ef73f731f8cebf4334e1859fe6c06fc890",
+    "size": 1776
+  },
+  {
+    "path": "tests/test_pose_library_bridge.py",
+    "sha256": "13e1f10db7405a3537f5750899ac4b6f3a4f6ba7d3982b17ad8e521697c53c7b",
+    "size": 6372
+  },
+  {
+    "path": "tests/test_read_dump.py",
+    "sha256": "46e406125e571dc39017a738971647c0982d93b0125146a1c8df430c32ba1b9b",
+    "size": 6532
+  },
+  {
+    "path": "tests/test_verify_photo_playback.py",
+    "sha256": "ae5412f33878935582eca2c71156305d2f8db4693dca2c480d50a94a695456c3",
+    "size": 7203
+  },
+  {
+    "path": "tests/thumbnail_camera_tests.cpp",
+    "sha256": "e1d8696c616238492365332ab5ed00d5e794a3fe09dd9a6631eaf8f42bd8e3cf",
+    "size": 7039
+  },
+  {
+    "path": "tests/tongue_controls_tests.cpp",
+    "sha256": "db86fe705f76698d0c7e50d7c1dbd55f863b8071cae16d4a8438c7954d662f67",
+    "size": 4236
+  },
+  {
+    "path": "tests/tongue_fixture_dump.cpp",
+    "sha256": "20544d55d185f45bff3da9c15b4cecc2bd60f4551a10abae383d0bae1373cfbc",
+    "size": 1978
+  },
+  {
+    "path": "tests/tongue_preset_tests.cpp",
+    "sha256": "8ae6cf23c5d2b9ccb05dc7aafcae654bb88c064cc2a3b105b217774e620e5514",
+    "size": 2381
+  },
+  {
+    "path": "tests/upscaler_configuration_tests.cpp",
+    "sha256": "bea67967e41be4d435e9700c07dec8f5ff82625d03036b5f03742721164b3ad2",
+    "size": 4726
+  },
+  {
+    "path": "tests/upscaler_policy_tests.cpp",
+    "sha256": "d1cc1c9b5628336f04b7b70a1897350d73c49eff9d84933d3495235da27e5097",
+    "size": 1244
+  },
+  {
+    "path": "tests/verify_u4_binary_layout.py",
+    "sha256": "94cb3143d9cde76f2768f03345403efd234b633130575e4a7e16164bc5b2cd33",
+    "size": 4819
+  },
+  {
+    "path": "tests/waist_controls_tests.cpp",
+    "sha256": "cec057b393d0ee3736f1c369ae4cc69d8d2194279640daee49a3eabc32831f89",
+    "size": 4413
+  },
+  {
+    "path": "third_party/dlss5-swapper/LICENSE",
+    "sha256": "0513f2aeab2e0bb72220b7a0c696b9278a0898b8a895d66576d83528b6deaa0e",
+    "size": 1071
+  },
+  {
+    "path": "third_party/imgui/COMMIT.txt",
+    "sha256": "61300277a03c18c94ded21537c3d6076fead3a0a52b3a215e17ee2c91141d9ab",
+    "size": 42
+  },
+  {
+    "path": "third_party/imgui/imconfig.h",
+    "sha256": "6e5687893594ebfaf8569280cfea83d025904a8a4e23bec073086f6c5bc8f7fb",
+    "size": 12142
+  },
+  {
+    "path": "third_party/imgui/imgui.h",
+    "sha256": "07562842049eaca4e47c3fcdcc9d8eafd442695b9856d6f6639e92e1bb6c737e",
+    "size": 450012
+  },
+  {
+    "path": "third_party/imgui/LICENSE.txt",
+    "sha256": "c80c5789748d955c4a650562baa0d750494e2c7128c2ca66aaebe2e3c4e198bf",
+    "size": 1083
+  },
+  {
+    "path": "third_party/reshade/include/reshade.hpp",
+    "sha256": "d86932721cb77e47b996da6bf3861b1a938a1bc843be04d1e0c5dd09133b7f43",
+    "size": 19843
+  },
+  {
+    "path": "third_party/reshade/include/reshade_api.hpp",
+    "sha256": "db19051ef285a7a1a3721f2711de973be8805d4ca39a38fbadade7fd22100a17",
+    "size": 58876
+  },
+  {
+    "path": "third_party/reshade/include/reshade_api_device.hpp",
+    "sha256": "8492cb9a4352ab9a25140828226a411be36c480c23d53d0fcc806a0515076212",
+    "size": 89369
+  },
+  {
+    "path": "third_party/reshade/include/reshade_api_format.hpp",
+    "sha256": "d5fcdf598a9adbd18db6ccd0d15133d08c4dfa4909ec8335f76edaf735ae39cf",
+    "size": 18738
+  },
+  {
+    "path": "third_party/reshade/include/reshade_api_pipeline.hpp",
+    "sha256": "2c592013e46e72c62119c0652786ac21c6536a29a1bad30973a6069d1d7f7351",
+    "size": 50915
+  },
+  {
+    "path": "third_party/reshade/include/reshade_api_resource.hpp",
+    "sha256": "cae6d40cbd37e314e5ce5fc2cd22e77d7042892284212972bd986ffabb96363e",
+    "size": 29552
+  },
+  {
+    "path": "third_party/reshade/include/reshade_events.hpp",
+    "sha256": "5b1f8b8144589712584cc8f2e8b6cf7c2aff05fc1c570b7867cfa1ee841296b7",
+    "size": 126479
+  },
+  {
+    "path": "third_party/reshade/include/reshade_overlay.hpp",
+    "sha256": "771f0cdde2dacd21cfe04664e1aaaddae43114a1abb51bb63af5645a88c217a6",
+    "size": 96000
+  },
+  {
+    "path": "third_party/reshade/LICENSE.md",
+    "sha256": "d2bb5eb908e9aa7ac2f7f4cf6441d62e1f6ac1256cf22bb5289516c9f30e5f0a",
+    "size": 1490
+  },
+  {
+    "path": "third_party/reshade/res/shaders/imgui_hdr.hlsl",
+    "sha256": "0a67303ca1b6a05bb312e03514088ae986c2f907e4e9379fad7003d0864e4045",
+    "size": 2261
+  },
+  {
+    "path": "third_party/reshade/res/shaders/imgui_ps_4_0.hlsl",
+    "sha256": "805c580da0509571453bfcf6bc69e6434fabac8bc4f7b2c4639a87fbce43db15",
+    "size": 759
+  },
+  {
+    "path": "third_party/reshade/SHADER-PROVENANCE.md",
+    "sha256": "48b6154c3f79c8160d0f982ff56fefab4db41b2ee6e925f3c4afb23dd8521faf",
+    "size": 827
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/com_ptr.hpp",
+    "sha256": "97e721fbf762cd5c7a16043fe98dbd60b243fac43cb7df88a5ccf2281f6e491d",
+    "size": 3314
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_codegen.hpp",
+    "sha256": "5d1932a3000ea3260facfead0315ac83cef43cd3d26fac782736e4fed708a690",
+    "size": 22126
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_codegen_dxbc.cpp",
+    "sha256": "12202cdbe19a4f790375c52eaff7148268c321dac3f9180c4265e24f8b3b2012",
+    "size": 4805
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_codegen_hlsl.cpp",
+    "sha256": "a253c109c7c2beecaa691e3623ef9deeba13d83db13a472510fdcbf26f8265d8",
+    "size": 70072
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_expression.cpp",
+    "sha256": "fac66cf646a278f795f1f0f8988cc423698a48def186092cbc6b8e160a878a07",
+    "size": 19610
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_expression.hpp",
+    "sha256": "7cb837b2633b4185988c782af2b5110c9e629f73a6a40e469b54a6a1b68e49d6",
+    "size": 9533
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_lexer.cpp",
+    "sha256": "bf61c2dcfec18d4ca9b3f4cd9ba62e54b2fd9e8a7e32d1685759d08bd1f30a87",
+    "size": 34477
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_lexer.hpp",
+    "sha256": "4fdea1df9481989ecbc4ccf78cc1a8298895de1b059787622e572e4525be3a57",
+    "size": 3360
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_module.hpp",
+    "sha256": "5ed9f374681fd845b73300327eb757958125c7251b8b1bb78f963d4274057580",
+    "size": 11483
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_parser.hpp",
+    "sha256": "313a234ab8e5a70a9beea372415890cae2d17e6c4e57ff33f0f1f9395ba4d382",
+    "size": 3036
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_parser_exp.cpp",
+    "sha256": "47b9e6f282938f7536872e1ea4f6770f7165aeb1e5c15cbd7d097b1498697ad7",
+    "size": 62491
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_parser_stmt.cpp",
+    "sha256": "6fac8b4a5f523c2a3fc21c690f20eb60ed79e28217484cac9cf85b15fccaf966",
+    "size": 93867
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_preprocessor.cpp",
+    "sha256": "3bba131be432a7805c62f7353569e81098e136ea854ba6e54d404dbf8cd95daa",
+    "size": 40976
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_preprocessor.hpp",
+    "sha256": "98fc7943b2a4f0f20ba5756416bef97f34c7710cb3565d1ae30a8ecd6a01da01",
+    "size": 5319
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_symbol_table.cpp",
+    "sha256": "510f4cfd794a9b0d10a65849cbef08248cd3c397dc0db461af5519b252948c2f",
+    "size": 18534
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_symbol_table.hpp",
+    "sha256": "443d6b50d92f6018eb40bdf1666bef5b441790f53e0e60e8499758092de56b03",
+    "size": 2755
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_symbol_table_intrinsics.inl",
+    "sha256": "b307064be3440e903bbc2a4dc02a7a331f7c76f47ae48896087a9c5b02c52892",
+    "size": 183355
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/effect_token.hpp",
+    "sha256": "24b1ab90c4702941f99f4f5fdce8c7cc0fe6c1211c4d426f2e18dbbbda1af38e",
+    "size": 4617
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/LICENSE.md",
+    "sha256": "d2bb5eb908e9aa7ac2f7f4cf6441d62e1f6ac1256cf22bb5289516c9f30e5f0a",
+    "size": 1490
+  },
+  {
+    "path": "third_party/reshade-fx-6.8/provenance.json",
+    "sha256": "6c7c82dc9c5f825a739ebff09f3e30e7cd918478743c7bded14101785f7cabc7",
+    "size": 2705
+  },
+  {
+    "path": "tools/build_shadow_blend.py",
+    "sha256": "282c34967bc55f36db28ab57f1d64594d3373021144159c5b8a1e17d9735aa90",
+    "size": 4807
+  },
+  {
+    "path": "tools/export_shadow_range_fixture.py",
+    "sha256": "31103c87b1fdcc19c3d18c5100a9db657fd2b779d6984a6405749e46f79d139e",
+    "size": 2385
+  },
+  {
+    "path": "ULTRAWIDE-NATIVE.md",
+    "sha256": "04e8e97ca300a05ce52946b5e2e01464631f0e8f60c46bc79df5798d729868b4",
+    "size": 6464
+  },
+  {
+    "path": "UnchartedPhotoModeFix.addon64",
+    "sha256": "bdee93ca8d1de9d7099bffa301c4fdf64824c4b3c5f407bb1859ee1804691895",
+    "size": 35359744
+  },
+  {
+    "path": "UnchartedPhotoModeFix.map",
+    "sha256": "d93b7e96a00bd1e9fbd361dd4f6b11b4542d25c68571214f008e64edd4e17496",
+    "size": 3644842
+  }
+]

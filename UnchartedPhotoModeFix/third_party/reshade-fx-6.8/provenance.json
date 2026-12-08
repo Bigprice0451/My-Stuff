@@ -1,0 +1,78 @@
+{
+  "upstream": "https://github.com/crosire/reshade/tree/v6.8.0/source",
+  "purpose": "Unmodified compiler subset for build-time FX and DXBC compilation. Not linked into the game add-on.",
+  "files": [
+    {
+      "name": "effect_codegen_dxbc.cpp",
+      "sha256": "12202cdbe19a4f790375c52eaff7148268c321dac3f9180c4265e24f8b3b2012"
+    },
+    {
+      "name": "effect_codegen_hlsl.cpp",
+      "sha256": "a253c109c7c2beecaa691e3623ef9deeba13d83db13a472510fdcbf26f8265d8"
+    },
+    {
+      "name": "effect_codegen.hpp",
+      "sha256": "5d1932a3000ea3260facfead0315ac83cef43cd3d26fac782736e4fed708a690"
+    },
+    {
+      "name": "effect_expression.cpp",
+      "sha256": "fac66cf646a278f795f1f0f8988cc423698a48def186092cbc6b8e160a878a07"
+    },
+    {
+      "name": "effect_expression.hpp",
+      "sha256": "7cb837b2633b4185988c782af2b5110c9e629f73a6a40e469b54a6a1b68e49d6"
+    },
+    {
+      "name": "effect_lexer.cpp",
+      "sha256": "bf61c2dcfec18d4ca9b3f4cd9ba62e54b2fd9e8a7e32d1685759d08bd1f30a87"
+    },
+    {
+      "name": "effect_lexer.hpp",
+      "sha256": "4fdea1df9481989ecbc4ccf78cc1a8298895de1b059787622e572e4525be3a57"
+    },
+    {
+      "name": "effect_module.hpp",
+      "sha256": "5ed9f374681fd845b73300327eb757958125c7251b8b1bb78f963d4274057580"
+    },
+    {
+      "name": "effect_parser_exp.cpp",
+      "sha256": "47b9e6f282938f7536872e1ea4f6770f7165aeb1e5c15cbd7d097b1498697ad7"
+    },
+    {
+      "name": "effect_parser_stmt.cpp",
+      "sha256": "6fac8b4a5f523c2a3fc21c690f20eb60ed79e28217484cac9cf85b15fccaf966"
+    },
+    {
+      "name": "effect_parser.hpp",
+      "sha256": "313a234ab8e5a70a9beea372415890cae2d17e6c4e57ff33f0f1f9395ba4d382"
+    },
+    {
+      "name": "effect_preprocessor.cpp",
+      "sha256": "3bba131be432a7805c62f7353569e81098e136ea854ba6e54d404dbf8cd95daa"
+    },
+    {
+      "name": "effect_preprocessor.hpp",
+      "sha256": "98fc7943b2a4f0f20ba5756416bef97f34c7710cb3565d1ae30a8ecd6a01da01"
+    },
+    {
+      "name": "effect_symbol_table_intrinsics.inl",
+      "sha256": "b307064be3440e903bbc2a4dc02a7a331f7c76f47ae48896087a9c5b02c52892"
+    },
+    {
+      "name": "effect_symbol_table.cpp",
+      "sha256": "510f4cfd794a9b0d10a65849cbef08248cd3c397dc0db461af5519b252948c2f"
+    },
+    {
+      "name": "effect_symbol_table.hpp",
+      "sha256": "443d6b50d92f6018eb40bdf1666bef5b441790f53e0e60e8499758092de56b03"
+    },
+    {
+      "name": "effect_token.hpp",
+      "sha256": "24b1ab90c4702941f99f4f5fdce8c7cc0fe6c1211c4d426f2e18dbbbda1af38e"
+    },
+    {
+      "name": "com_ptr.hpp",
+      "sha256": "97e721fbf762cd5c7a16043fe98dbd60b243fac43cb7df88a5ccf2281f6e491d"
+    }
+  ]
+}

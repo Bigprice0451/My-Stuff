@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "hierarchy_sha256": "13b24c6068d6ef42be0ca683be94d8d891477fa09dc2c8dd1de84672c37d5109",
+  "mesh_sha256": "38fab45158b9210988771ec81fb7491b0714f6b8d4defd3d583f6636308b01d6",
+  "status": "implemented-user-review-pending",
+  "vertices": 1836,
+  "bones": [
+    3,
+    4,
+    5,
+    26,
+    27,
+    53,
+    96,
+    97,
+    98,
+    99,
+    100,
+    116,
+    117,
+    118
+  ],
+  "guarded_triangles": 2427,
+  "deferred_triangles": 412,
+  "surfaces": [
+    {
+      "surface": "chloe|geometry_grp|u4_chloe_body_new|boots_lod0|boots_lodShape0_shader3_merged_partition0",
+      "affected": 0,
+      "guarded": 0,
+      "deferred": 0
+    },
+    {
+      "surface": "chloe|geometry_grp|u4_chloe_body_new|pants_lod0|pants_lod0Shape_shader4_merged_partition0",
+      "affected": 2774,
+      "guarded": 2365,
+      "deferred": 409
+    },
+    {
+      "surface": "chloe|geometry_grp|u4_chloe_body_new|pants_lod0|pants_lod0Shape_shader4_merged_partition1",
+      "affected": 65,
+      "guarded": 62,
+      "deferred": 3
+    },
+    {
+      "surface": "chloe|geometry_grp|u4_chloe_body_new|jacket_lod0|jacket_lod0Shape_shader6_merged_partition0",
+      "affected": 0,
+      "guarded": 0,
+      "deferred": 0
+    },
+    {
+      "surface": "chloe|geometry_grp|u4_chloe_body_new|chloe_body|chloe_bodyShape_shader7_merged_partition0",
+      "affected": 0,
+      "guarded": 0,
+      "deferred": 0
+    },
+    {
+      "surface": "chloe|geometry_grp|u4_chloe_body_new|chloe_body|chloe_bodyShape_shader8_merged_partition0",
+      "affected": 0,
+      "guarded": 0,
+      "deferred": 0
+    },
+    {
+      "surface": "chloe|geometry_grp|u4_chloe_body_new|chloe_body|chloe_bodyShape_shader8_merged_partition1",
+      "affected": 0,
+      "guarded": 0,
+      "deferred": 0
+    }
+  ],
+  "helper_translation_limit_metres": 0.025,
+  "minimum_projected_area_ratio": 0.8,
+  "maximum_relative_edge_displacement": 0.2,
+  "header_sha256": "a286c609cbd317144b21fe3bcb5f4ff8e87dd9af3905aa61da994c7c96c96d2e"
+}

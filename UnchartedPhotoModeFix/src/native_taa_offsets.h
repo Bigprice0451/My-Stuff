@@ -1,0 +1,18 @@
+#pragma once
+
+// Shared by C++ and the x64 assembly shims. Exact Steam tll.exe build only.
+#define NATIVE_TAA_PHOTO_ACTIVE_RVA 0x3EC258C
+#define NATIVE_TAA_DLSS_QUALITY_RVA 0x3FE0358
+#define NATIVE_TAA_FSR2_QUALITY_RVA 0x3FE035C
+#define NATIVE_TAA_FLAG_HOOK_RVA 0x148708
+#define NATIVE_TAA_JITTER_HOOK_RVA 0x15EECC1
+
+// HookState layout, checked with offsetof/static_assert in the C++ adapter.
+#define NATIVE_TAA_STATE_FLAG_TRAMPOLINE 0
+#define NATIVE_TAA_STATE_JITTER_TRAMPOLINE 8
+#define NATIVE_TAA_STATE_GAME_BASE 16
+#define NATIVE_TAA_STATE_REQUESTED 24
+#define NATIVE_TAA_STATE_ENABLED 28
+#define NATIVE_TAA_STATE_FLAG_HITS 32
+#define NATIVE_TAA_STATE_JITTER_HITS 40
+#define NATIVE_TAA_STATE_SIZE 48

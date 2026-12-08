@@ -1,0 +1,13 @@
+{
+  "commit": "3912b3d9a9c1b3f17431aebafd86d2f40ee6e59c",
+  "files": {
+    "imgui.cpp": "3f0d5b604d065cdc8eaf077bf6230569e4b5b593a6bd55b97a737864c289a33a",
+    "imgui_draw.cpp": "75b2d90c3e86adbce4618f22c2066bf9ecafbf4881802bfb3cf04d46f28876b7",
+    "imgui_tables.cpp": "c39e859e844406098dbc5e1387fcdac328878ad1f9360aa44677374e5e2806fd",
+    "imgui_widgets.cpp": "2d355418e4f91f5a1fe38db1e0e1816fb67213e85daf5302363c8d05c4e7243c",
+    "imgui_internal.h": "4b8f9155f625fbaf3627bdee55152b8d9a10db689af69bc1465b97faa07eb662",
+    "imstb_rectpack.h": "2efa3d5f7d003c19743b15155dad9f46d9f9fc783a18893d703b431d3c990972",
+    "imstb_textedit.h": "a985f5fa0ed97353d493b497961e9eef52082edcd045cf6954b69990ec9d0741",
+    "imstb_truetype.h": "88f0a25e27f5eefd6ec50c42fc5fe3026aa8170603efa08aa18d622db8660923"
+  }
+}
